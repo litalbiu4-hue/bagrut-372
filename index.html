@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הכנה לבגרות 372</title>
+<meta name="claude:search" content="אתר הכנה לבגרות במתמטיקה 3 יחידות, שאלון 372 (35372): הנדסה אנליטית, התפלגות נורמלית, מודל ריבועי וראייה מרחבית. לכל נושא הסברים מדורגים, דוגמאות פתורות, כלים אינטראקטיביים ותרגילים עם בדיקה מיידית, רמזים ופתרון מלא, מרמת בסיס ועד רמת בגרות. מראה של דף משבצות צבעוני, עם מחברת תרגול ומעקב התקדמות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10131c);--ink:light-dark(#151a2b,#eef1f8);--mut:light-dark(#5a6176,#a3aac0);--line:light-dark(#dde2ee,#2a3042);--card:light-dark(#f5f7fc,#181d2a);--grid:light-dark(#e8edf8,#1b2131);--c1:#2f5bff;--c2:#e5306f;--c3:#ff7a1a;--c4:#00a09a;--ok:#14a05a;--bad:#e0402a;--tc:var(--c1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Heebo,sans-serif;line-height:1.1;margin:0}
+button,input{font:inherit;color:inherit}
+.m{direction:ltr;unicode-bidi:isolate;display:inline;font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.1;margin:0 2px}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.scroll{overflow-x:auto}html{scroll-padding-top:120px;scroll-behavior:smooth}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--ink)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:62px;flex-wrap:wrap;padding-block:6px}
+.brand{font:800 21px Rubik,sans-serif;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:10px;flex:none}
+.brand i{width:30px;height:30px;display:grid;grid-template-columns:1fr 1fr;gap:2px}.brand i b{display:block}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:auto}
+nav.tabs a{text-decoration:none;color:var(--ink);font:600 15px Rubik,sans-serif;padding:9px 14px;border-radius:999px;border:2px solid transparent;min-height:44px;display:flex;align-items:center}
+nav.tabs a:hover{border-color:var(--line)}
+nav.tabs a.on{background:var(--k);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--tc);outline-offset:2px}
+</style>
+<header><div class="wrap">
+<a class="brand" href="#home"><i><b style="background:var(--c1)"></b><b style="background:var(--c2)"></b><b style="background:var(--c3)"></b><b style="background:var(--c4)"></b></i>בגרות 372</a>
+<nav class="tabs" id="tabs">
+<a href="#home" style="--k:var(--ink)">ראשי</a>
+<a href="#analytic" style="--k:var(--c1)">הנדסה אנליטית</a>
+<a href="#normal" style="--k:var(--c2)">התפלגות נורמלית</a>
+<a href="#quad" style="--k:var(--c3)">מודל ריבועי</a>
+<a href="#spatial" style="--k:var(--c4)">ראייה מרחבית</a>
+</nav>
+</div></header>
+
+<style>
+.hero{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border-bottom:2px solid var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;padding-block:40px}
+.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.05}
+.hero p{font-size:18px;max-width:34em;color:var(--mut)}
+.hero .go{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;font:700 17px Rubik,sans-serif;margin-top:8px}
+#heroArt svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-block:26px}}
+.topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-bottom:2px solid var(--ink)}
+.topics a{display:flex;flex-direction:column;gap:6px;padding:22px 20px 24px;color:#fff;text-decoration:none;background:var(--k);min-height:190px}
+.topics h2{font-size:24px}.topics p{margin:0;font-size:15px;opacity:.93;flex:1}
+.bar{height:10px;border-radius:9px;background:rgba(255,255,255,.3);overflow:hidden}.bar b{display:block;height:100%;background:#fff;width:0}
+.topics small{font-size:14px}
+@media(max-width:900px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.topics{grid-template-columns:1fr}.topics a{min-height:0}}
+.homebody{padding-block:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.homebody h2{font-size:30px;margin-bottom:12px}
+.exam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.exam div{border:2px solid var(--ink);border-radius:14px;padding:14px}
+.exam b{display:block;font:800 30px Rubik,sans-serif}
+.path{counter-reset:p;list-style:none;padding:0;margin:0}
+.path li{counter-increment:p;padding:10px 0 10px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
+.path li::before{content:counter(p);flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 15px Rubik}
+@media(max-width:820px){.homebody{grid-template-columns:1fr}}
+.fsheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-bottom:44px}
+.fsheet div{border-top:6px solid var(--k);background:var(--card);border-radius:0 0 12px 12px;padding:14px}
+.fsheet h3{font-size:19px;margin-bottom:8px}.fsheet p{margin:6px 0;font-size:15.5px}
+@media(max-width:900px){.fsheet{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.fsheet{grid-template-columns:1fr}}
+</style>
+<main id="home" class="view">
+<section class="hero"><div class="wrap">
+<div>
+<h1>כל מה שצריך לבגרות 372, צעד אחרי צעד</h1>
+<p>ארבעה נושאים, כל אחד מחולק לשלבים: הסבר מפורט, דוגמה פתורה ותרגילים שנבדקים מיד. מתחילים מהבסיס ומטפסים עד שאלות ברמת בגרות.</p>
+<a class="go" href="#analytic">מתחילים בהנדסה אנליטית ←</a>
+</div>
+<div id="heroArt" aria-hidden="true"></div>
+</div></section>
+<section class="topics" id="topicCards"></section>
+<section class="wrap homebody">
+<div>
+<h2>מבנה הבחינה</h2>
+<div class="exam">
+<div><b>שעתיים</b>משך הבחינה</div>
+<div><b>3 מתוך 5</b>עונים על שלוש שאלות</div>
+<div><b>33⅓</b>נקודות לכל שאלה</div>
+<div><b>מחשבון</b>לא גרפי, ודף נוסחאות מצורף</div>
+</div>
+<p style="color:var(--mut);font-size:15px">לפי שאלון 35372 של קיץ תשפ״ג. בבחינה כותבים את כל שלבי הפתרון, גם כשמחשבים במחשבון.</p>
+</div>
+<div>
+<h2>איך לעבוד עם האתר</h2>
+<ol class="path">
+<li>קוראים את ההסבר של השלב ואת הדוגמה הפתורה, עם עיפרון ביד.</li>
+<li>פותרים במחברת ורק אז מקלידים תשובה ולוחצים על ״בדיקה״.</li>
+<li>תקועה? קודם ״רמז״, ורק אחר כך ״פתרון מלא״.</li>
+<li>בתרגילים עם ״תרגיל חדש״ ממשיכים עד שזה יושב טוב, ואז עוברים שלב.</li>
+<li>בסוף כל נושא: שאלות ברמת בגרות. כאן מתרגלים כמו במבחן.</li>
+</ol>
+</div>
+</section>
+<section class="wrap">
+<h2 style="font-size:30px;margin-bottom:14px">דף נוסחאות מקוצר</h2>
+<div class="fsheet">
+<div style="--k:var(--c1)"><h3>הנדסה אנליטית</h3>
+<p>שיפוע: <span class="m">m = (y₂ − y₁) / (x₂ − x₁)</span></p>
+<p>משוואת ישר: <span class="m">y − y₁ = m(x − x₁)</span></p>
+<p>מקבילים: <span class="m">m₁ = m₂</span> · מאונכים: <span class="m">m₁·m₂ = −1</span></p>
+<p>אמצע: <span class="m">((x₁+x₂)/2 , (y₁+y₂)/2)</span></p>
+<p>אורך קטע: <span class="m">d = √((x₂−x₁)² + (y₂−y₁)²)</span></p></div>
+<div style="--k:var(--c2)"><h3>התפלגות נורמלית</h3>
+<p>מהממוצע החוצה, כל חצי סטיית תקן: <b>19% · 15% · 9% · 5% · 1.5% · 0.5%</b></p>
+<p>ציון תקן: <span class="m">z = (x − μ) / σ</span></p>
+<p>ומהכיוון השני: <span class="m">x = z·σ + μ</span></p>
+<p>הסתברות = אחוז ÷ 100</p></div>
+<div style="--k:var(--c3)"><h3>מודל ריבועי</h3>
+<p><span class="m">y = ax² + bx + c</span></p>
+<p>קודקוד: <span class="m">x = −b / (2a)</span></p>
+<p>שורשים: <span class="m">x = (−b ± √(b² − 4ac)) / (2a)</span></p>
+<p><span class="m">a &gt; 0</span> מינימום · <span class="m">a &lt; 0</span> מקסימום</p></div>
+<div style="--k:var(--c4)"><h3>ראייה מרחבית</h3>
+<p>נפח קובייה: <span class="m">V = a³</span></p>
+<p>נפח מבנה = מספר קוביות × <span class="m">a³</span></p>
+<p>מקצוע מנפח: <span class="m">a = ∛(V ÷ n)</span></p>
+<p>השלמה לקובייה: <span class="m">n³ −</span> מספר הקוביות</p></div>
+</div>
+</section>
+</main>
+
+<style>
+.tband{background:var(--tc);color:#fff;border-bottom:2px solid var(--ink)}
+.tband .wrap{padding-block:30px 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.tband h1{font-size:clamp(32px,5vw,48px)}
+.tband p{margin:10px 0 0;max-width:46em;font-size:17.5px}
+.tband .prog{min-width:210px;font-size:15px}.tband .prog .bar{margin-top:6px}
+@media(max-width:700px){.tband .wrap{grid-template-columns:1fr}}
+.lnav{position:sticky;top:64px;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.lnav .wrap{display:flex;gap:6px;padding-block:8px;flex-wrap:nowrap}
+.lnav button{flex:none;border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer;font-size:15px;white-space:nowrap}
+.lnav button b{color:var(--tc);margin-inline-end:4px}
+.lnav button.done{border-color:var(--tc)}
+@media(max-width:900px){.lnav{top:0;position:relative}}@media(max-width:700px){header{position:static}}
+.ls{padding-block:38px 30px;border-bottom:2px dashed var(--line)}
+.lh{display:flex;align-items:baseline;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.lh .ln{font:800 15px Rubik;color:#fff;background:var(--tc);border-radius:8px;padding:4px 10px}
+.lh h2{font-size:clamp(26px,3.4vw,36px)}
+.th{max-width:860px}
+.th p{margin:0 0 12px}
+.th h4{font:700 19px Rubik;margin:22px 0 8px}
+.key{border:2px solid var(--tc);border-radius:14px;padding:14px 18px;margin:14px 0;font-size:18px;background:var(--bg)}
+.key b{color:var(--tc)}
+.box{background:var(--card);border-radius:14px;padding:16px 18px;margin:14px 0}
+.box>b:first-child{display:block;font:700 16px Rubik;color:var(--tc);margin-bottom:6px}
+.tip,.warn{border-inline-start:6px solid var(--tc);padding:10px 16px;margin:14px 0;background:var(--card);border-radius:0 12px 12px 0}
+.warn{border-color:var(--bad)}
+.steps{margin:8px 0;padding-inline-start:24px}.steps li{margin:6px 0}
+.fig{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;margin:12px 0}
+.fig svg.pl{width:min(340px,100%);height:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+table.t{display:block;overflow-x:auto;max-width:100%;width:max-content;border-collapse:collapse;margin:10px 0;font-size:16px}table.t td,table.t th{border:1px solid var(--line);padding:6px 12px;text-align:center}table.t th{background:var(--card)}
+.et{font-size:22px;margin:26px 0 12px;display:flex;align-items:center;gap:10px}.et::after{content:"";flex:1;height:2px;background:var(--line)}
+.exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px}
+</style>
+<main id="topic" class="view" hidden></main>
+
+<style>
+.ex{border:2px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.ex.g{grid-column:1/-1}
+.ex.done{border-color:var(--ok)}
+.exh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.lv{font:700 13px Rubik;padding:3px 9px;border-radius:7px;color:#fff}
+.lv-b{background:#7c8499}.lv-t{background:var(--tc)}.lv-a{background:#151a2b}.lv-g{background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4))}
+:root[data-theme=dark] .lv-a{background:#4a5170}
+.exn{font-weight:700}.gn{color:var(--mut)}
+.tick{margin-inline-start:auto;color:var(--ok);font-weight:700;display:none}.ex.done .tick{display:inline}
+.q p{margin:0 0 8px}.q ol{margin:6px 0;padding-inline-start:22px}
+.fs{display:flex;flex-wrap:wrap;gap:10px 14px}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:15px;font-weight:500}
+.fld.w{flex-basis:100%}
+.fld input{width:118px;height:44px;border:2px solid var(--line);border-radius:10px;padding:0 10px;font-size:17px;background:var(--bg);text-align:center}
+.good{border-color:var(--ok)!important;background:light-dark(#eafaf1,#123224)!important}
+.badx{border-color:var(--bad)!important;background:light-dark(#fff0ed,#3a1a16)!important}
+.mc{display:flex;flex-wrap:wrap;gap:8px;border:2px solid transparent;border-radius:12px;padding:2px}
+.mc button{border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.mc button.on{border-color:var(--tc);background:var(--card);font-weight:700}
+.vg,.ng{display:grid;grid-template-columns:repeat(var(--c),44px);gap:3px;border:2px solid transparent;border-radius:10px;padding:4px;width:max-content;direction:ltr}
+.vg button{width:44px;height:44px;border:2px solid var(--line);background:var(--bg);border-radius:6px;cursor:pointer;padding:0}
+.vg button.on{background:var(--c4);border-color:var(--ink)}
+.vg.floor{border-bottom:4px solid var(--ink);border-radius:10px 10px 0 0}
+.ng input{width:44px;height:44px;border:2px solid var(--line);border-radius:6px;text-align:center;font-size:18px;background:var(--bg);padding:0}
+.under{font-size:14px;color:var(--mut)}
+.bt{display:flex;gap:8px;flex-wrap:wrap}
+.bt button{min-height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);padding:0 14px;cursor:pointer;font-weight:600}
+.bt .b1{background:var(--ink);color:var(--bg)}
+.fb:empty{display:none}.fb{font-weight:700;padding:8px 12px;border-radius:10px}
+.fb.y{background:light-dark(#eafaf1,#123224);color:var(--ok)}.fb.n{background:light-dark(#fff0ed,#3a1a16);color:var(--bad)}
+.hn,.sl{background:var(--card);border-radius:12px;padding:12px 14px;font-size:16px}
+.sl b.h{display:block;color:var(--tc);margin-bottom:4px}
+.sl p{margin:4px 0}
+.iso{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border-radius:12px;padding:10px;width:max-content;max-width:100%}
+.iso svg{width:min(300px,78vw);height:auto}
+.rb{min-height:40px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);padding:0 14px;cursor:pointer;font-size:14px;font-weight:600}
+.isosvg .fl{fill:light-dark(#e3e8f2,#232a3b);stroke:light-dark(#c3cadb,#39415a);stroke-width:1}
+.isosvg .ct{fill:light-dark(#8ee6df,#4fc9c1);stroke:#0d2a33;stroke-width:1.2;stroke-linejoin:round}
+.isosvg .cf{fill:light-dark(#22b8ae,#1d9a92);stroke:#0d2a33;stroke-width:1.2;stroke-linejoin:round}
+.isosvg .cr{fill:light-dark(#0b7f79,#0b6560);stroke:#0d2a33;stroke-width:1.2;stroke-linejoin:round}
+.isosvg .ar line,.isosvg .ar polygon{stroke:var(--c2);fill:var(--c2);stroke-width:3}
+.isosvg text{font:600 13px Heebo,sans-serif;fill:var(--c2)}
+.mini{display:inline-flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;color:var(--mut)}
+.wid{background:var(--card);border-radius:16px;padding:16px;margin:16px 0;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.wid .ctl{display:flex;flex-direction:column;gap:10px;min-width:220px;flex:1}
+.wid label{display:flex;flex-direction:column;font-size:15px;font-weight:600;gap:2px}
+.wid input[type=range]{width:100%;accent-color:var(--tc);height:32px}
+.wid input[type=number],.wid select{height:44px;border:2px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px;background:var(--bg);color:var(--ink);width:140px}
+.wid .out{font-size:18px;font-weight:700}
+.bellbox{width:100%}.bellbox svg{min-width:520px;width:100%;height:auto;display:block}
+.bell text{font:500 12.5px Heebo,sans-serif;fill:var(--ink)}
+.bell .pc{font-weight:700;fill:var(--c2)}
+.views{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+</style>
+
+<footer style="border-top:2px solid var(--ink);padding:22px 0;font-size:14px;color:var(--mut)"><div class="wrap">ההתקדמות נשמרת בדפדפן הזה בלבד. בהצלחה בבגרות!</div></footer>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const m=s=>`<span class="m">${s}</span>`;
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+const sg=v=>{v=+(+v).toFixed(4);return v<0?'−'+fmtAbs(-v):fmtAbs(v)};
+const fmtAbs=v=>v>=10000?v.toLocaleString('en-US'):String(v);
+const par=v=>v<0?`(${sg(v)})`:sg(v);
+function fr(n,d=1){if(d<0){n=-n;d=-d}const g=gcd(n,d);n/=g;d/=g;if(d===1)return sg(n);return (n<0?'−':'')+`<span class="fr"><span>${Math.abs(n)}</span><span>${d}</span></span>`}
+function coef(n,d=1){if(d<0){n=-n;d=-d}const g=gcd(n,d);n/=g;d/=g;if(d===1){if(n===1)return '';if(n===-1)return '−';return sg(n)}return fr(n,d)}
+function lineEq(mn,md,bn,bd=1){let s='y = ';const bv=bn/bd;if(mn!==0)s+=coef(mn,md)+'x';if(mn===0)s+=fr(bn,bd);else if(bv!==0)s+=(bv<0?' − ':' + ')+fr(Math.abs(bn),Math.abs(bd));return m(s)}
+const pt=(x,y,L='')=>m(`${L}(${sg(x)}, ${sg(y)})`);
+const num=v=>+(+v).toFixed(4);
+function quadStr(A,B,C,v='x',f='y'){let s=`${f} = ${coef(A)}${v}²`;if(B)s+=(B<0?' − ':' + ')+(Math.abs(B)===1?'':Math.abs(B))+v;if(C)s+=(C<0?' − ':' + ')+sg(Math.abs(C));return m(s)}
+function parseNum(s){s=String(s).trim().replace(/[−–]/g,'-').replace(/[%₪\s]/g,'');if(/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replace(/,/g,'');s=s.replace(',','.');if(!s)return NaN;if(/^-?\d*\.?\d+\/-?\d*\.?\d+$/.test(s)){const[a,b]=s.split('/');return +a/+b}if(/^-?\d*\.?\d+$/.test(s))return +s;return NaN}
+const K='bagrut372-v1';
+let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){st={}}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+let clipN=0;
+
+/* ---------- coordinate plane ---------- */
+function plane(o){
+ const[x0,x1]=o.x,[y0,y1]=o.y,W=340,u=W/(x1-x0),H=(y1-y0)*u,X=x=>(x-x0)*u,Y=y=>(y1-y)*u;
+ const rng=Math.max(x1-x0,y1-y0),st1=rng>40?5:rng>22?2:1,lab=rng>40?10:rng>22?4:rng>12?2:1;
+ let g='';
+ for(let x=Math.ceil(x0/st1)*st1;x<=x1;x+=st1)g+=`<line x1="${X(x)}" y1="0" x2="${X(x)}" y2="${H}" stroke="var(--grid)"/>`;
+ for(let y=Math.ceil(y0/st1)*st1;y<=y1;y+=st1)g+=`<line x1="0" y1="${Y(y)}" x2="${W}" y2="${Y(y)}" stroke="var(--grid)"/>`;
+ g+=`<line x1="0" y1="${Y(0)}" x2="${W}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.6"/><line x1="${X(0)}" y1="0" x2="${X(0)}" y2="${H}" stroke="var(--ink)" stroke-width="1.6"/>`;
+ g+=`<text x="${W-4}" y="${Y(0)-6}" text-anchor="end" font-size="13" fill="var(--ink)" font-style="italic">x</text><text x="${X(0)+6}" y="12" font-size="13" fill="var(--ink)" font-style="italic">y</text>`;
+ if(!o.nolab){for(let x=Math.ceil(x0/lab)*lab;x<x1;x+=lab)if(x)g+=`<text x="${X(x)}" y="${Math.min(H-3,Y(0)+14)}" text-anchor="middle" font-size="11" fill="var(--mut)">${sg(x)}</text>`;
+ for(let y=Math.ceil(y0/lab)*lab;y<y1;y+=lab)if(y)g+=`<text x="${X(0)-4}" y="${Y(y)+4}" text-anchor="end" font-size="11" fill="var(--mut)">${sg(y)}</text>`;}
+ const id='cp'+(++clipN);let b='';
+ (o.poly||[]).forEach(p=>b+=`<polygon points="${p.p.map(q=>X(q[0])+','+Y(q[1])).join(' ')}" fill="${p.c||'var(--tc)'}" fill-opacity=".14" stroke="none"/>`);
+ (o.lines||[]).forEach(l=>{const c=l.c||'var(--tc)';if(l.x!==undefined)b+=`<line x1="${X(l.x)}" y1="0" x2="${X(l.x)}" y2="${H}" stroke="${c}" stroke-width="2.4"${l.d?' stroke-dasharray="6 5"':''}/>`;else b+=`<line x1="${X(x0)}" y1="${Y(l.m*x0+l.b)}" x2="${X(x1)}" y2="${Y(l.m*x1+l.b)}" stroke="${c}" stroke-width="2.4"${l.d?' stroke-dasharray="6 5"':''}/>`});
+ (o.fn||[]).forEach(f=>{let d='';for(let i=0;i<=200;i++){const x=x0+(x1-x0)*i/200,y=f.f(x);if(!isFinite(y))continue;d+=(d?'L':'M')+X(x).toFixed(1)+' '+Y(Math.max(y0-50,Math.min(y1+50,y))).toFixed(1)}b+=`<path d="${d}" fill="none" stroke="${f.c||'var(--tc)'}" stroke-width="2.6"/>`});
+ (o.segs||[]).forEach(s=>b+=`<line x1="${X(s[0])}" y1="${Y(s[1])}" x2="${X(s[2])}" y2="${Y(s[3])}" stroke="${s[4]||'var(--ink)'}" stroke-width="2.4"${s[5]?' stroke-dasharray="6 5"':''}/>`);
+ (o.pts||[]).forEach(p=>{const dx=p[3]??8,dy=p[4]??-8;b+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="var(--ink)"/>`+(p[2]?`<text x="${X(p[0])+dx}" y="${Y(p[1])+dy}" font-size="15" font-weight="700" fill="var(--ink)" text-anchor="middle">${p[2]}</text>`:'')});
+ return `<svg class="pl" viewBox="0 0 ${W} ${H}" direction="ltr" role="img" aria-label="מערכת צירים"><defs><clipPath id="${id}"><rect width="${W}" height="${H}"/></clipPath></defs>${g}<g clip-path="url(#${id})">${b}</g></svg>`;
+}
+
+/* ---------- normal curve ---------- */
+const PCT=[.5,1.5,5,9,15,19,19,15,9,5,1.5,.5];
+const betw=(i,j)=>num(PCT.slice(i,j).reduce((s,v)=>s+v,0));
+const tick=(mu,sd,k)=>num(mu+(k-6)*sd/2);
+const fN=v=>{v=num(v);return Math.abs(v)>=10000?v.toLocaleString('en-US'):String(v)};
+function bell(o={}){
+ const lab=o.lab||Array(13).fill(''),W=560,B=186,X=k=>20+k*(520/12),Yz=z=>B-150*Math.exp(-z*z/2);
+ let d='';for(let i=0;i<=120;i++){const z=-3.15+6.3*i/120;d+=(i?'L':'M')+(20+(z+3)*520/6).toFixed(1)+' '+Yz(z).toFixed(1)}
+ let sh='';if(o.sh){const[i,j]=o.sh;let p=`M${X(i)} ${B}`;for(let s=0;s<=40;s++){const k=i+(j-i)*s/40;p+=`L${X(k).toFixed(1)} ${Yz((k-6)/2).toFixed(1)}`}p+=`L${X(j)} ${B}Z`;sh=`<path d="${p}" fill="var(--c2)" fill-opacity=".25"/>`}
+ let t='';for(let k=0;k<=12;k++){t+=`<line x1="${X(k)}" y1="${B}" x2="${X(k)}" y2="${Yz((k-6)/2)}" stroke="var(--ink)" stroke-opacity=".45"/>`;t+=`<text x="${X(k)}" y="${B+20}" text-anchor="middle">${lab[k]}</text>`}
+ PCT.forEach((p,i)=>{const tail=i<2||i>9;t+=`<text class="pc" x="${(X(i)+X(i+1))/2}" y="${tail?B-14-(i===1||i===10?6:0):B-12}" text-anchor="middle">${p}%</text>`});
+ t+=`<text x="${X(6)}" y="${B+38}" text-anchor="middle" font-weight="700">ממוצע</text>`;
+ return `<div class="bellbox scroll"><svg class="bell" viewBox="0 0 ${W} 232" direction="ltr" role="img" aria-label="גרף פעמון של התפלגות נורמלית">${sh}<line x1="10" y1="${B}" x2="550" y2="${B}" stroke="var(--ink)" stroke-width="1.6"/><path d="${d}" fill="none" stroke="var(--c2)" stroke-width="3"/>${t}</svg></div>`;
+}
+const labs=(mu,sd)=>Array.from({length:13},(_,k)=>fN(tick(mu,sd,k)));
+
+/* ---------- cubes ---------- */
+function iso(H,f=0,a=28){
+ const D=H.length,C=H[0].length,k=.866,P=(c,d,z)=>[(c+d)*a*k,(c-d)*a*.5-z*a];
+ const all=[];const poly=(ar,cl)=>{all.push(...ar);return `<polygon points="${ar.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" class="${cl}"/>`};
+ let fl='';for(let d=0;d<D;d++)for(let c=0;c<C;c++)fl+=poly([P(c,d,0),P(c+1,d,0),P(c+1,d+1,0),P(c,d+1,0)],'fl');
+ const cs=[];for(let d=0;d<D;d++)for(let c=0;c<C;c++)for(let z=0;z<H[d][c];z++)cs.push([c,d,z]);
+ cs.sort((p,q)=>(p[0]-p[1]+p[2])-(q[0]-q[1]+q[2]));
+ let bd='';for(const[c,d,z]of cs)bd+=poly([P(c,d,z+1),P(c+1,d,z+1),P(c+1,d+1,z+1),P(c,d+1,z+1)],'ct')+poly([P(c,d,z),P(c+1,d,z),P(c+1,d,z+1),P(c,d,z+1)],'cf')+poly([P(c+1,d,z),P(c+1,d+1,z),P(c+1,d+1,z+1),P(c+1,d,z+1)],'cr');
+ const sd=[[C/2,0,0,-1],[C,D/2,1,0],[C/2,D,0,1],[0,D/2,-1,0]][f];
+ const A=P(sd[0]+sd[2]*1.9,sd[1]+sd[3]*1.9,0),Bp=P(sd[0]+sd[2]*.3,sd[1]+sd[3]*.3,0);
+ const dx=Bp[0]-A[0],dy=Bp[1]-A[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+ const h1=[Bp[0]-ux*13-uy*7,Bp[1]-uy*13+ux*7],h2=[Bp[0]-ux*13+uy*7,Bp[1]-uy*13-ux*7],T=[A[0]-ux*16,A[1]-uy*16+4];
+ all.push(A,Bp,[T[0]-26,T[1]-12],[T[0]+26,T[1]+4]);
+ const ar=`<g class="ar"><line x1="${A[0]}" y1="${A[1]}" x2="${Bp[0]-ux*8}" y2="${Bp[1]-uy*8}"/><polygon points="${Bp.join(',')} ${h1.join(',')} ${h2.join(',')}"/><text x="${T[0]}" y="${T[1]}" text-anchor="middle">מלפנים</text></g>`;
+ const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),mx=Math.min(...xs)-6,my=Math.min(...ys)-6,w=Math.max(...xs)-mx+6,h=Math.max(...ys)-my+6;
+ return `<svg class="isosvg" viewBox="${mx.toFixed(0)} ${my.toFixed(0)} ${w.toFixed(0)} ${h.toFixed(0)}" role="img" aria-label="מבנה קוביות; החץ מסמן את המבט מלפנים">${fl}${f>=2?ar:''}${bd}${f<2?ar:''}</svg>`;
+}
+const rot=G=>{const D=G.length,C=G[0].length;return Array.from({length:C},(_,d)=>Array.from({length:D},(_,c)=>G[c][C-1-d]))};
+const isoFig=H=>`<div class="iso" data-h='${JSON.stringify(H)}' data-k="0"><div class="isv">${iso(H)}</div><button type="button" class="rb" data-a="rot">↻ סובבו את המבנה</button></div>`;
+const fView=H=>H[0].map((_,c)=>Math.max(...H.map(r=>r[c])));
+const rView=H=>H.map(r=>Math.max(...r));
+const lView=H=>rView(H).slice().reverse();
+const topG=H=>H.slice().reverse().map(r=>r.map(v=>v>0?1:0));
+const numG=H=>H.slice().reverse();
+const colG=(hs,rows=3)=>Array.from({length:rows},(_,i)=>hs.map(h=>h>=rows-i?1:0));
+const total=H=>H.flat().reduce((a,b)=>a+b,0);
+function gridSvg(G,nums=false,s=26){const r=G.length,c=G[0].length;let o='';G.forEach((row,i)=>row.forEach((v,j)=>{o+=`<rect x="${j*s+2}" y="${i*s+2}" width="${s}" height="${s}" fill="${!nums&&v?'var(--c4)':'var(--bg)'}" stroke="var(--ink)" stroke-width="1.4"/>`;if(nums&&v)o+=`<text x="${j*s+2+s/2}" y="${i*s+2+s/2+6}" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">${v}</text>`}));return `<svg width="${c*s+4}" height="${r*s+4}" viewBox="0 0 ${c*s+4} ${r*s+4}">${o}</svg>`}
+const mini=(G,cap,nums)=>`<div class="mini">${gridSvg(G,nums)}<span>${cap}</span></div>`;
+function randB(){for(;;){const D=R(2,3),C=R(2,4),H=Array.from({length:D},()=>Array.from({length:C},()=>Math.random()<.18?0:R(1,3)));const ok=H.every(r=>r.some(v=>v))&&H[0].map((_,c)=>H.some(r=>r[c])).every(Boolean)&&total(H)>=5&&total(H)<=18;if(ok)return H}}
+const gridF=(l,G,floor=true)=>({l,grid:{r:G.length,c:G[0].length,a:G.flat()},floor});
+
+/* ============ GENERATORS ============ */
+const SL=[[1,1],[2,1],[3,1],[-1,1],[-2,1],[-3,1],[1,2],[-1,2],[1,3],[-1,3],[2,3],[-2,3],[3,2],[-3,2]];
+const SL2=SL.filter(s=>s[1]<=2);
+const G={
+slope(){const[n,d]=pick(SL),t=pick([1,2])*pick([1,-1]),x1=R(-6,6),y1=R(-6,6),x2=x1+d*t,y2=y1+n*t;
+ return{lvl:'תרגול',q:`<p>חשבו את השיפוע של הישר שעובר דרך הנקודות ${pt(x1,y1,'A')} ו-${pt(x2,y2,'B')}.</p>`,f:[{l:'m =',a:n/d}],h:`מציבים בנוסחה ${m('m = (y₂ − y₁)/(x₂ − x₁)')}. אפשר לענות בשבר, למשל 1/2.`,
+ s:`<p>${m(`m = (${sg(y2)} − ${par(y1)}) / (${sg(x2)} − ${par(x1)}) = ${sg(y2-y1)} / ${sg(x2-x1)}`)} = ${m(fr(n,d))}</p>`}},
+readEq(){const[n,d]=pick(SL2),b=R(-9,9);return{lvl:'בסיס',q:`<p>נתון הישר ${lineEq(n,d,b)}. מה השיפוע שלו, ובאיזו נקודה הוא חותך את ציר y?</p>`,f:[{l:'שיפוע m',a:n/d},{l:'חיתוך עם ציר y: הערך של y',a:b},{l:'הישר',mc:['עולה','יורד'],a:n>0?0:1}],h:'השיפוע הוא המספר שלפני x. המספר החופשי הוא נקודת החיתוך עם ציר y.',s:`<p>המקדם של x הוא ${m(fr(n,d))}, לכן ${m('m = '+fr(n,d))} והישר ${n>0?'עולה (שיפוע חיובי)':'יורד (שיפוע שלילי)'}.</p><p>המספר החופשי הוא ${m(sg(b))}, לכן הישר חותך את ציר y בנקודה ${pt(0,b)}.</p>`}},
+linePS(){const[n,d]=pick(SL2),x1=d*R(-3,3),y1=R(-6,6),b=y1-n*x1/d;return{lvl:'תרגול',q:`<p>מצאו את משוואת הישר ששיפועו ${m('m = '+fr(n,d))} ועובר דרך הנקודה ${pt(x1,y1)}. כתבו אותה בצורה ${m('y = mx + b')}.</p>`,f:[{l:'m =',a:n/d},{l:'b =',a:b}],h:`מציבים ב-${m('y − y₁ = m(x − x₁)')}, פותחים סוגריים ומעבירים אגף.`,
+ s:`<p>${m(`y − ${par(y1)} = ${fr(n,d)}(x − ${par(x1)})`)}</p><p>פותחים סוגריים: ${m(`y ${y1<0?'+ '+sg(-y1):'− '+sg(y1)} = ${coef(n,d)}x ${(-n*x1/d)<0?'− '+sg(n*x1/d):'+ '+sg(-n*x1/d)}`)}</p><p>מעבירים אגף: ${lineEq(n,d,b)}</p>`}},
+line2P(){const[n,d]=pick(SL2),t=pick([1,2,3])*pick([1,-1]),x1=d*R(-3,3),y1=R(-5,5),x2=x1+d*t,y2=y1+n*t,b=y1-n*x1/d;return{lvl:'תרגול',q:`<p>מצאו את משוואת הישר שעובר דרך ${pt(x1,y1,'A')} ו-${pt(x2,y2,'B')}.</p>`,f:[{l:'m =',a:n/d},{l:'b =',a:b}],h:'שני שלבים: קודם שיפוע משתי הנקודות, ואז משוואת ישר עם אחת הנקודות.',
+ s:`<p><b>שלב 1, שיפוע:</b> ${m(`m = (${sg(y2)} − ${par(y1)}) / (${sg(x2)} − ${par(x1)}) = ${sg(y2-y1)}/${sg(x2-x1)}`)} = ${m(fr(n,d))}</p><p><b>שלב 2:</b> מציבים את A: ${m(`y − ${par(y1)} = ${fr(n,d)}(x − ${par(x1)})`)}, ומקבלים ${lineEq(n,d,b)}</p>`}},
+perpSlope(){const[n,d]=pick(SL),b=R(-6,6);return{lvl:'תרגול',q:`<p>מה השיפוע של ישר המאונך לישר ${lineEq(n,d,b)}?</p>`,f:[{l:'m של המאונך',a:-d/n}],h:'״הופכי ונגדי״: הופכים את השבר ומחליפים סימן.',s:`<p>שיפוע הישר הנתון: ${m(fr(n,d))}. הופכים: ${m(fr(d,n))}, ומחליפים סימן: ${m(fr(-d*Math.sign(n),Math.abs(n)))}.</p><p>בדיקה: ${m(`${fr(n,d)} · ${fr(-d,n)} = −1`)} ✓</p>`}},
+parallel(){const[n,d]=pick(SL2),b0=R(-6,6),x1=d*R(-3,3),y1=R(-6,6),b=y1-n*x1/d;return{lvl:'תרגול',q:`<p>מצאו את משוואת הישר המקביל לישר ${lineEq(n,d,b0)} ועובר דרך הנקודה ${pt(x1,y1)}.</p>`,f:[{l:'m =',a:n/d},{l:'b =',a:b}],h:'לישרים מקבילים אותו שיפוע.',s:`<p>מקבילים, לכן ${m('m = '+fr(n,d))}.</p><p>${m(`y − ${par(y1)} = ${fr(n,d)}(x − ${par(x1)})`)} ⟸ ${lineEq(n,d,b)}</p>`}},
+perpLine(){const[pn,pd]=pick(SL.filter(s=>Math.abs(s[0])<=2)),b0=R(-5,5),x1=pd*R(-2,2),y1=R(-6,6),b=y1-pn*x1/pd;return{lvl:'מתקדם',q:`<p>מצאו את משוואת הישר המאונך לישר ${lineEq(-pd,pn,b0)} ועובר דרך הנקודה ${pt(x1,y1)}.</p>`,f:[{l:'m =',a:pn/pd},{l:'b =',a:b}],h:'שיפוע המאונך: הופכי ונגדי. אחר כך משוואת ישר לפי נקודה ושיפוע.',s:`<p>שיפוע הישר הנתון ${m(fr(-pd,pn))}, ולכן שיפוע המאונך ${m(fr(pn,pd))}.</p><p>${m(`y − ${par(y1)} = ${fr(pn,pd)}(x − ${par(x1)})`)} ⟸ ${lineEq(pn,pd,b)}</p>`}},
+axes(){let n,d,x0,b;do{[n,d]=pick([[1,1],[2,1],[-1,1],[-2,1],[1,2],[-1,2],[3,1],[-3,1]]);x0=d*R(-4,4);b=-n*x0/d}while(!x0||!b);return{lvl:'תרגול',q:`<p>מצאו את נקודות החיתוך של הישר ${lineEq(n,d,b)} עם הצירים.</p>`,f:[{l:'חיתוך עם ציר y: הערך של y',a:b},{l:'חיתוך עם ציר x: הערך של x',a:x0}],h:'ציר y: מציבים x = 0. ציר x: מציבים y = 0 ופותרים.',s:`<p><b>ציר y:</b> ${m('x = 0')} ⟸ ${m('y = '+sg(b))}, הנקודה ${pt(0,b)}.</p><p><b>ציר x:</b> ${m(`0 = ${coef(n,d)}x ${b<0?'− '+sg(-b):'+ '+sg(b)}`)} ⟸ ${m(`${coef(n,d)}x = ${sg(-b)}`)} ⟸ ${m('x = '+sg(x0))}, הנקודה ${pt(x0,0)}.</p>`}},
+inter(){const x0=R(-5,5),y0=R(-5,5);let m1,m2;do{m1=R(-4,4);m2=R(-4,4)}while(m1===m2||!m1||!m2);const b1=y0-m1*x0,b2=y0-m2*x0;return{lvl:'תרגול',q:`<p>מצאו את נקודת החיתוך של הישרים ${lineEq(m1,1,b1)} ו-${lineEq(m2,1,b2)}.</p>`,f:[{l:'x =',a:x0},{l:'y =',a:y0}],h:'משווים בין שני הביטויים של y, פותרים את x, ומציבים כדי למצוא את y.',s:`<p>${m(`${coef(m1)}x ${b1<0?'− '+sg(-b1):'+ '+sg(b1)} = ${m2?coef(m2)+'x':''} ${b2<0?'− '+sg(-b2):'+ '+sg(b2)}`)}</p><p>${m(`${sg(m1-m2)}x = ${sg(b2-b1)}`)} ⟸ ${m('x = '+sg(x0))}</p><p>מציבים בישר הראשון: ${m(`y = ${sg(m1)}·${par(x0)} ${b1<0?'− '+sg(-b1):'+ '+sg(b1)} = ${sg(y0)}`)}. נקודת החיתוך ${pt(x0,y0)}.</p>`}},
+mid(){const x1=R(-8,8),y1=R(-8,8),x2=R(-8,8),y2=R(-8,8);return{lvl:'תרגול',q:`<p>מצאו את אמצע הקטע AB, כאשר ${pt(x1,y1,'A')} ו-${pt(x2,y2,'B')}.</p>`,f:[{l:'x של האמצע',a:(x1+x2)/2},{l:'y של האמצע',a:(y1+y2)/2}],h:'מחברים את שני ערכי x ומחלקים ב-2. אותו דבר ל-y.',s:`<p>${m(`x = (${sg(x1)} + ${par(x2)})/2 = ${sg((x1+x2)/2)}`)}, ${m(`y = (${sg(y1)} + ${par(y2)})/2 = ${sg((y1+y2)/2)}`)}</p>`}},
+end(){const x1=R(-6,6),y1=R(-6,6),xm=R(-6,6),ym=R(-6,6);return{lvl:'מתקדם',q:`<p>הנקודה ${pt(xm,ym,'M')} היא אמצע הקטע AB, ו-${pt(x1,y1,'A')}. מצאו את B.</p>`,f:[{l:'x של B',a:2*xm-x1},{l:'y של B',a:2*ym-y1}],h:'״קפיצה״ מ-A ל-M, ואותה קפיצה שוב מ-M. או: x_B = 2·x_M − x_A.',s:`<p>הקפיצה מ-A ל-M: ב-x ${m(sg(xm-x1))}, ב-y ${m(sg(ym-y1))}. ממשיכים אותה קפיצה מ-M:</p><p>${m(`x_B = ${sg(xm)} + ${par(xm-x1)} = ${sg(2*xm-x1)}`)}, ${m(`y_B = ${sg(ym)} + ${par(ym-y1)} = ${sg(2*ym-y1)}`)}</p>`}},
+dist(){const x1=R(-6,6),y1=R(-6,6);let x2,y2;do{x2=R(-6,6);y2=R(-6,6)}while(x2===x1&&y2===y1);const d=Math.hypot(x2-x1,y2-y1);return{lvl:'תרגול',q:`<p>חשבו את אורך הקטע בין ${pt(x1,y1,'A')} ל-${pt(x2,y2,'B')}. (עגלו ל-2 ספרות אחרי הנקודה.)</p>`,f:[{l:'AB =',a:num(d),t:.02}],h:`${m('d = √((x₂−x₁)² + (y₂−y₁)²)')}`,s:`<p>${m(`d = √((${sg(x2)} − ${par(x1)})² + (${sg(y2)} − ${par(y1)})²) = √(${(x2-x1)**2} + ${(y2-y1)**2}) = √${(x2-x1)**2+(y2-y1)**2}`)} ≈ ${m(d.toFixed(2))}</p>`}},
+triArea(){let n,d,x0,b;do{[n,d]=pick([[1,1],[2,1],[-1,1],[-2,1],[1,2],[-1,2],[3,1],[-3,1]]);x0=d*R(-4,4);b=-n*x0/d}while(!x0||!b);const A=Math.abs(x0*b)/2;return{lvl:'מתקדם',q:`<p>הישר ${lineEq(n,d,b)} יוצר עם הצירים משולש ישר זווית. חשבו את שטחו.</p>`,f:[{l:'שטח =',a:A}],h:'מצאו את החיתוכים עם הצירים. הניצבים הם המרחקים של נקודות החיתוך מראשית הצירים.',s:`<p>חיתוך עם ציר y: ${pt(0,b)}, חיתוך עם ציר x: ${pt(x0,0)}.</p><p>הניצבים: ${m(Math.abs(b))} ו-${m(Math.abs(x0))}. שטח: ${m(`${Math.abs(b)}·${Math.abs(x0)}/2 = ${A}`)}</p>`}},
+
+/* normal */
+nTicks(){const c=nCtx(),k1=pick([1,2,3,4,5]),k2=pick([-1,-2,-3,-4,-5]);const d=k=>{const a=Math.abs(k)/2;return `${a===1?'סטיית תקן אחת':a===.5?'חצי סטיית תקן':(a+' סטיות תקן')} ${k>0?'מעל ה':'מתחת ל'}ממוצע`};
+ return{lvl:'בסיס',q:`<p>${c.w} מתפלג נורמלית עם ממוצע ${m(fN(c.mu))} וסטיית תקן ${m(fN(c.sd))} (${c.u}).</p><ol><li>מהו הערך שנמצא ${d(k1)}?</li><li>מהו הערך שנמצא ${d(k2)}?</li></ol>`,f:[{l:'1.',a:tick(c.mu,c.sd,6+k1)},{l:'2.',a:tick(c.mu,c.sd,6+k2)}],h:`כל קפיצה בגרף היא חצי סטיית תקן, כלומר ${m(fN(c.sd/2))}.`,s:`<p>חצי סטיית תקן: ${m(`${fN(c.sd)}/2 = ${fN(c.sd/2)}`)}. ממלאים את הגרף מהממוצע:</p>${bell({lab:labs(c.mu,c.sd)})}<p>1. ${m(fN(tick(c.mu,c.sd,6+k1)))} · 2. ${m(fN(tick(c.mu,c.sd,6+k2)))}</p>`}},
+nPct(){const c=nCtx(),j=R(1,11),up=Math.random()<.5;const v=tick(c.mu,c.sd,j),ans=up?betw(j,12):betw(0,j);return{lvl:'תרגול',q:`<p>${c.w} מתפלג נורמלית עם ממוצע ${m(fN(c.mu))} וסטיית תקן ${m(fN(c.sd))}.</p><p>איזה אחוז מהנתונים ${up?'גבוה מ-':'נמוך מ-'}${m(fN(v))}?</p>`,f:[{l:'אחוז (%)',a:ans}],h:up?'״גבוה/יותר״: סופרים מהערך ימינה, עד הקצה.':'״נמוך/פחות״: סופרים מהערך שמאלה, עד הקצה.',s:`${bell({lab:labs(c.mu,c.sd),sh:up?[j,12]:[0,j]})}<p>${m((up?PCT.slice(j):PCT.slice(0,j)).join('% + ')+'% = '+ans+'%')}</p>`}},
+nProb(){const c=nCtx();let i=R(0,10),j=R(i+1,12);if(i===0&&j===12)j=10;const p=betw(i,j);return{lvl:'תרגול',q:`<p>${c.w} מתפלג נורמלית עם ממוצע ${m(fN(c.mu))} וסטיית תקן ${m(fN(c.sd))}. בוחרים באקראי פריט אחד.</p><p>מה ההסתברות שהערך שלו ${i===0?'נמוך מ-'+m(fN(tick(c.mu,c.sd,j))):j===12?'גבוה מ-'+m(fN(tick(c.mu,c.sd,i))):'בין '+m(fN(tick(c.mu,c.sd,i)))+' ל-'+m(fN(tick(c.mu,c.sd,j)))}?</p>`,f:[{l:'הסתברות (מספר עשרוני)',a:p/100,t:.0005}],h:'סוכמים את האחוזים בתחום, ומחלקים ב-100.',s:`${bell({lab:labs(c.mu,c.sd),sh:[i,j]})}<p>אחוז: ${m(p+'%')}. הסתברות: ${m(`${p}/100 = ${num(p/100)}`)}</p>`}},
+nSd(){const c=nCtx(),k=R(1,5),up=Math.random()<.5,v=tick(c.mu,c.sd,up?6+k:6-k),p=betw(6+k,12);return{lvl:'מתקדם',q:`<p>${c.w} מתפלג נורמלית עם ממוצע ${m(fN(c.mu))}. ידוע כי ${p}% מהנתונים ${up?'גבוהים מ-':'נמוכים מ-'}${m(fN(v))}. מצאו את סטיית התקן.</p>`,f:[{l:'סטיית תקן',a:c.sd}],h:`סופרים ${p}% מהקצה ${up?'הימני':'השמאלי'} פנימה, ומגלים כמה ״קפיצות״ יש בין הממוצע ל-${fN(v)}.`,s:`<p>מהקצה: ${m((up?PCT.slice(6+k).reverse():PCT.slice(0,6-k)).join('% + ')+'% = '+p+'%')}. לכן ${m(fN(v))} נמצא ${k} קפיצות ${up?'מעל ה':'מתחת ל'}ממוצע.</p><p>חצי סטיית תקן: ${m(`|${fN(v)} − ${fN(c.mu)}| / ${k} = ${fN(c.sd/2)}`)}, וסטיית התקן ${m(`${fN(c.sd/2)}·2 = ${fN(c.sd)}`)}</p>${bell({lab:labs(c.mu,c.sd)})}`}},
+nMuSd(){const c=nCtx(),i=R(1,6),j=R(Math.max(i+1,6),11),vi=tick(c.mu,c.sd,i),vj=tick(c.mu,c.sd,j),pi=betw(0,i),pj=betw(j,12);return{lvl:'מתקדם',q:`<p>${c.w} מתפלג נורמלית. ידוע כי ${pi}% מהנתונים נמוכים מ-${m(fN(vi))}, ו-${pj}% מהנתונים גבוהים מ-${m(fN(vj))}. מצאו את הממוצע ואת סטיית התקן.</p>`,f:[{l:'ממוצע',a:c.mu},{l:'סטיית תקן',a:c.sd}],h:'ממקמים את שני הערכים בגרף (סופרים מכל קצה). מחסירים, ומחלקים במספר הקפיצות ביניהם.',s:`<p>${m(fN(vi))} יושב על שנתה ${i} משמאל, ו-${m(fN(vj))} על שנתה ${j}. ביניהם ${j-i} קפיצות.</p><p>חצי סטיית תקן: ${m(`(${fN(vj)} − ${fN(vi)}) / ${j-i} = ${fN(c.sd/2)}`)}, ולכן סטיית תקן ${m(fN(c.sd))}.</p><p>ממלאים את הגרף; הממוצע הוא האמצע: ${m(fN(c.mu))}.</p>${bell({lab:labs(c.mu,c.sd)})}`}},
+nCount(){const c=nCtx(),N=pick([200,400,600,800,1000,1200,2000]);let i=R(0,10),j=R(i+1,12);if(i===0&&j===12)i=3;const p=betw(i,j);return{lvl:'תרגול',q:`<p>${c.w} מתפלג נורמלית עם ממוצע ${m(fN(c.mu))} וסטיית תקן ${m(fN(c.sd))}. בסך הכול יש ${m(N.toLocaleString('en-US'))} פריטים. לכמה מהם ערך ${i===0?'נמוך מ-'+m(fN(tick(c.mu,c.sd,j))):j===12?'גבוה מ-'+m(fN(tick(c.mu,c.sd,i))):'בין '+m(fN(tick(c.mu,c.sd,i)))+' ל-'+m(fN(tick(c.mu,c.sd,j)))}?</p>`,f:[{l:'מספר פריטים',a:N*p/100}],h:'מוצאים את ההסתברות ומכפילים במספר הכולל.',s:`<p>אחוז: ${m(p+'%')}, הסתברות ${m(num(p/100))}.</p><p>${m(`${N} · ${num(p/100)} = ${num(N*p/100)}`)}</p>`}},
+nTotal(){const c=nCtx(),k=R(1,4),p=betw(6+k,12),N=pick([400,600,800,1000,1200,2000,4000]),cnt=N*p/100,v=tick(c.mu,c.sd,6+k);return{lvl:'מתקדם',q:`<p>${c.w} מתפלג נורמלית עם ממוצע ${m(fN(c.mu))} וסטיית תקן ${m(fN(c.sd))}. ידוע כי ל-${m(cnt)} פריטים יש ערך גבוה מ-${m(fN(v))}. כמה פריטים יש בסך הכול?</p>`,f:[{l:'סך הכול',a:N}],h:'כאן נתון החלק ומחפשים את השלם: מחלקים את המספר בהסתברות.',s:`<p>אחוז הגבוהים מ-${m(fN(v))}: ${m(p+'%')}, הסתברות ${m(num(p/100))}.</p><p>${m(`${cnt} ÷ ${num(p/100)} = ${N}`)}</p>`}},
+nZ(){const c=nCtx(),z1=pick([.5,1,1.5,2,-.5,-1,-1.5,-2,1.2,-1.2,.8,-.8,1.3,2.5]),k=pick([1,2,3,4,8,9,10,11]),x2=tick(c.mu,c.sd,k),z2=(k-6)/2,x1=num(z1*c.sd+c.mu);return{lvl:'תרגול',q:`<p>${c.w} מתפלג נורמלית עם ממוצע ${m(fN(c.mu))} וסטיית תקן ${m(fN(c.sd))}.</p><ol><li>מהו הערך שציון התקן שלו ${m(sg(z1))}?</li><li>מהו ציון התקן של הערך ${m(fN(x2))}?</li></ol>`,f:[{l:'1. הערך',a:x1},{l:'2. ציון התקן',a:z2}],h:`${m('x = z·σ + μ')} ו-${m('z = (x − μ)/σ')}`,s:`<p>1. ${m(`x = ${sg(z1)}·${fN(c.sd)} + ${fN(c.mu)} = ${fN(x1)}`)}</p><p>2. ${m(`z = (${fN(x2)} − ${fN(c.mu)}) / ${fN(c.sd)} = ${sg(z2)}`)}</p>`}},
+nTop(){const c=nCtx(),k=R(2,5),top=Math.random()<.5,p=betw(6+k,12);return{lvl:'מתקדם',q:`<p>${c.w} מתפלג נורמלית עם ממוצע ${m(fN(c.mu))} וסטיית תקן ${m(fN(c.sd))}.</p><p>רק ${p}% ${top?'הגבוהים ביותר':'הנמוכים ביותר'} מקבלים סימון מיוחד. מאיזה ערך ${top?'ומעלה':'ומטה'} מקבלים סימון?</p>`,f:[{l:'הערך',a:tick(c.mu,c.sd,top?6+k:6-k)}],h:`סופרים ${p}% מהקצה ${top?'הימני':'השמאלי'} עד שמגיעים בדיוק לסכום הזה.`,s:`${bell({lab:labs(c.mu,c.sd),sh:top?[6+k,12]:[0,6-k]})}<p>${m(PCT.slice(6+k).reverse().join('% + ')+'% = '+p+'%')}, ולכן הערך ${m(fN(tick(c.mu,c.sd,top?6+k:6-k)))}.</p>`}},
+
+/* quadratic */
+qVal(){const A=pick([1,-1,2,-2]),B=R(-6,6),C=R(-9,9),x=R(-3,4),y=A*x*x+B*x+C;return{lvl:'בסיס',q:`<p>נתונה הפונקציה ${quadStr(A,B,C)}. חשבו את y כאשר ${m('x = '+sg(x))}.</p>`,f:[{l:'y =',a:y}],h:'מציבים במקום כל x את המספר, עם סוגריים. קודם חזקה, אחר כך כפל, ואז חיבור.',s:`<p>${m(`y = ${sg(A)}·${par(x)}² ${B<0?'− ':'+ '}${Math.abs(B)}·${par(x)} ${C<0?'− ':'+ '}${Math.abs(C)}`)}</p><p>${m(`= ${sg(A*x*x)} ${B*x<0?'− ':'+ '}${Math.abs(B*x)} ${C<0?'− ':'+ '}${Math.abs(C)} = ${sg(y)}`)}</p>`}},
+qRoots(){let r1=R(-6,5),r2=R(r1+1,6);const a=pick([1,-1,2,-1]),B=-a*(r1+r2),C=a*r1*r2,D=B*B-4*a*C;return{lvl:'תרגול',q:`<p>מצאו את נקודות החיתוך של הפרבולה ${quadStr(a,B,C)} עם הצירים.</p>`,f:[{l:'ציר y: הערך של y',a:C},{l:'ציר x: השורש הקטן',a:r1},{l:'ציר x: השורש הגדול',a:r2}],h:'ציר y: x = 0. ציר x: y = 0 ונוסחת השורשים.',s:`<p><b>ציר y:</b> ${m('x = 0 ⟸ y = '+sg(C))}.</p><p><b>ציר x:</b> ${m(`a = ${sg(a)}, b = ${sg(B)}, c = ${sg(C)}`)}</p><p>${m(`b² − 4ac = ${par(B)}² − 4·${par(a)}·${par(C)} = ${D}`)}, ${m(`√${D} = ${Math.sqrt(D)}`)}</p><p>${m(`x = (${sg(-B)} ± ${Math.sqrt(D)}) / ${sg(2*a)}`)} ⟸ ${m(`x₁ = ${sg(r1)}, x₂ = ${sg(r2)}`)}</p>`}},
+qVertex(){let r1=R(-6,4),r2=R(r1+1,6);const a=pick([1,-1,2,-2]),B=-a*(r1+r2),C=a*r1*r2,xv=-B/(2*a),yv=num(a*xv*xv+B*xv+C);return{lvl:'תרגול',q:`<p>מצאו את קודקוד הפרבולה ${quadStr(a,B,C)}, וקבעו אם הוא נקודת מקסימום או מינימום.</p>`,f:[{l:'x של הקודקוד',a:xv},{l:'y של הקודקוד',a:yv},{l:'סוג',mc:['מינימום','מקסימום'],a:a>0?0:1}],h:`${m('x = −b/(2a)')}, ואז מציבים את x בפונקציה. הסימן של a קובע את הסוג.`,s:`<p>${m(`x = −(${sg(B)}) / (2·${par(a)}) = ${sg(xv)}`)}</p><p>${m(`y = ${sg(a)}·${par(xv)}² ${B<0?'− ':'+ '}${Math.abs(B)}·${par(xv)} ${C<0?'− ':'+ '}${Math.abs(C)} = ${sg(yv)}`)}</p><p>${m('a = '+sg(a))} ${a>0?'חיובי: פרבולה ״מחייכת״, הקודקוד נקודת מינימום.':'שלילי: פרבולה ״עצובה״, הקודקוד נקודת מקסימום.'}</p>`}},
+qDomain(){let r1=R(-6,4),r2=R(r1+2,6);const a=pick([1,-1]),B=-a*(r1+r2),C=a*r1*r2,xv=(r1+r2)/2;const opts=[m(`${sg(r1)} < x < ${sg(r2)}`),m(`x < ${sg(r1)}`)+' או '+m(`x > ${sg(r2)}`)];return{lvl:'מתקדם',q:`<p>השורשים של ${quadStr(a,B,C)} הם ${m(sg(r1))} ו-${m(sg(r2))}, והקודקוד ב-${m('x = '+sg(xv))}.</p><ol><li>מהו תחום החיוביות (y &gt; 0)?</li><li>מהו תחום העלייה?</li></ol>`,f:[{l:'1. תחום חיוביות',mc:opts,a:a>0?1:0},{l:'2. תחום עלייה',mc:[m('x > '+sg(xv)),m('x < '+sg(xv))],a:a>0?0:1}],h:'שרטטו סקיצה: הסימן של a קובע אם הפרבולה מחייכת או עצובה. חיובית = מעל ציר x.',s:`${plane({x:[r1-3,r2+3],y:a>0?[-((xv-r1)**2)-2,12]:[-12,(xv-r1)**2+2],nolab:false,fn:[{f:x=>a*x*x+B*x+C}],pts:[[r1,0],[r2,0]]})}<p>${a>0?'פרבולה מחייכת: מעל ציר x משני הצדדים של השורשים, ועולה מימין לקודקוד.':'פרבולה עצובה: מעל ציר x רק בין השורשים, ועולה משמאל לקודקוד.'}</p>`}},
+qBall(){const t2=pick([3,5,7,9]),h0=5*t2,b=5*(t2-1),tv=(t2-1)/2,hv=num(5*((t2+1)/2)**2);return{lvl:'מתקדם',q:`<p>כדור נזרק כלפי מעלה מגג בניין. גובה הכדור (במטרים) כעבור t שניות הוא ${quadStr(-5,b,h0,'t','h(t)')}.</p><ol><li>מאיזה גובה נזרק הכדור?</li><li>כעבור כמה שניות הגיע לגובה המרבי?</li><li>מהו הגובה המרבי?</li><li>כעבור כמה שניות פגע בקרקע?</li></ol>`,f:[{l:'1. גובה התחלתי',a:h0},{l:'2. זמן',a:tv},{l:'3. גובה מרבי',a:hv},{l:'4. זמן פגיעה',a:t2}],h:'התחלה: t = 0. גובה מרבי: הקודקוד. קרקע: h = 0, לוקחים רק את הזמן החיובי.',s:`<p>1. ${m(`h(0) = ${h0}`)} מטר.</p><p>2. ${m(`t = −${b}/(2·(−5)) = ${tv}`)} שניות.</p><p>3. ${m(`h(${tv}) = −5·${tv}² + ${b}·${tv} + ${h0} = ${hv}`)} מטר.</p><p>4. ${m(`−5t² + ${b}t + ${h0} = 0`)} ⟸ ${m(`t² − ${t2-1}t − ${t2} = 0`)} ⟸ ${m(`t = ${t2}`)} או ${m('t = −1')}. זמן שלילי לא הגיוני, לכן ${m('t = '+t2)} שניות.</p>`}},
+
+/* spatial */
+sCount(){const H=randB(),n=total(H);return{lvl:'בסיס',q:`<p>כמה קוביות יש במבנה? (אפשר לסובב כדי לבדוק שאין קוביות מוסתרות.)</p>${isoFig(H)}`,f:[{l:'מספר קוביות',a:n}],h:'סופרים מגדל אחרי מגדל: כמה קוביות יש בכל עמודה, ומחברים.',s:`<p>שרטוט המספרים (מבט מלמעלה, החזית למטה):</p>${mini(numG(H),'שרטוט מספרים',true)}<p>${m(H.flat().filter(v=>v).join(' + ')+' = '+n)}</p>`}},
+sNums(){const H=randB();return{lvl:'תרגול',q:`<p>מלאו את שרטוט המספרים של המבנה: בכל משבצת, כמה קוביות יש במגדל (משבצת ריקה = 0). השורה התחתונה היא החזית.</p>${isoFig(H)}`,f:[{l:'שרטוט מספרים',ng:numG(H)}],h:'מסתכלים על המבנה מלמעלה. השורה הקרובה לחץ היא השורה התחתונה בטבלה.',s:mini(numG(H),'התשובה',true)}},
+sView(){const H=randB(),w=pick(['f','r','l','t']);const name={f:'מלפנים',r:'מימין',l:'משמאל',t:'מלמעלה'}[w];const Gv=w==='t'?topG(H):colG(w==='f'?fView(H):w==='r'?rView(H):lView(H));
+ const hint={f:'בכל עמודה (משמאל לימין) צובעים עד גובה המגדל הגבוה ביותר בעמודה הזו.',r:'עומדים מימין למבנה: משמאל לימין רואים את השורות מהחזית אחורה. בכל שורה צובעים עד הגובה המרבי.',l:'עומדים משמאל למבנה: משמאל לימין רואים את השורות מהגב אל החזית. בכל שורה צובעים עד הגובה המרבי.',t:'מלמעלה: צובעים כל משבצת שיש בה לפחות קובייה אחת. החזית למטה.'}[w];
+ return{lvl:'תרגול',q:`<p>צבעו את המבט <b>${name}</b> של המבנה (לחיצה צובעת או מוחקת משבצת).</p>${isoFig(H)}`,f:[gridF(`מבט ${name}`,Gv,w!=='t')],h:hint,s:`<div class="views">${mini(numG(H),'שרטוט מספרים',true)}${mini(Gv,'מבט '+name)}</div><p>${hint}</p>`}},
+sWhich(){const names=['מלפנים','מימין','משמאל','מלמעלה'];let H,w,Gv;for(;;){H=randB();w=R(0,3);const vs=[colG(fView(H)),colG(rView(H)),colG(lView(H)),topG(H)].map(x=>JSON.stringify(x));if(vs.filter(x=>x===vs[w]).length===1){Gv=JSON.parse(vs[w]);break}}return{lvl:'תרגול',q:`<p>איזה מבט של המבנה מוצג בשרטוט?</p><div class="views">${isoFig(H)}${mini(Gv,'השרטוט')}</div>`,f:[{l:'המבט',mc:names,a:w}],h:'בדקו את הרוחב של השרטוט (כמה עמודות) ואת הגבהים. מבט מלמעלה אין לו גבהים, רק משבצות.',s:`<div class="views">${mini(colG(fView(H)),'מלפנים')}${mini(colG(rView(H)),'מימין')}${mini(colG(lView(H)),'משמאל')}${mini(topG(H),'מלמעלה')}</div>`}},
+sVol(){const H=randB(),n=total(H),a=pick([2,3,4,5]);return{lvl:'תרגול',q:`<p>אורך המקצוע של כל קובייה במבנה הוא ${m(a)} ס״מ. מה נפח המבנה?</p>${isoFig(H)}`,f:[{l:'נפח (סמ״ק)',a:n*a**3}],h:'נפח קובייה אחת = מקצוע בחזקת 3. כופלים במספר הקוביות.',s:`<p>מספר קוביות: ${m(n)}. נפח קובייה: ${m(`${a}³ = ${a**3}`)}.</p><p>${m(`${n} · ${a**3} = ${n*a**3}`)} סמ״ק</p>`}},
+sEdge(){const H=randB(),n=total(H),a=pick([2,3,4,5]),V=n*a**3;return{lvl:'מתקדם',q:`<p>נפח המבנה כולו הוא ${m(V)} סמ״ק. מה אורך המקצוע של קובייה אחת?</p>${isoFig(H)}`,f:[{l:'מקצוע (ס״מ)',a}],h:'קודם נפח של קובייה אחת (מחלקים במספר הקוביות), ואז שורש שלישי.',s:`<p>${m(n)} קוביות. נפח קובייה: ${m(`${V} ÷ ${n} = ${a**3}`)}.</p><p>${m(`a = ∛${a**3} = ${a}`)} ס״מ</p>`}},
+sWin(){const H=randB();let w=0;H.forEach(r=>r.forEach((v,c)=>{w+=Math.max(0,v-(c+1<r.length?r[c+1]:0))}));return{lvl:'מתקדם',q:`<p>המבנה הוא דגם לבניין: כל קובייה היא דירה. בכל קיר חיצוני <b>ימני</b> של דירה יש חלון אחד. כמה חלונות פונים ימינה?</p>${isoFig(H)}`,f:[{l:'מספר חלונות',a:w}],h:'לכל שורה, משמאל לימין: קיר ימני חשוף הוא קיר שאין לידו (מימין) קובייה באותו גובה.',s:`<p>בכל שורה, לכל מגדל: כמה מהקוביות שלו גבוהות מהמגדל שמימינו. סכום כל השורות: ${m(w)}.</p>${mini(numG(H),'שרטוט מספרים',true)}`}},
+sAdd(){const H=randB(),fv=fView(H);let add=0;H.forEach(r=>r.forEach((v,c)=>{if(v)add+=fv[c]-v}));return{lvl:'מתקדם',q:`<p>מה מספר הקוביות המרבי שאפשר להוסיף למבנה, כך שהמבט מלפנים והמבט מלמעלה לא ישתנו?</p>${isoFig(H)}`,f:[{l:'קוביות להוסיף',a:add}],h:'מלמעלה לא משתנה ⟸ לא מוסיפים במשבצת ריקה. מלפנים לא משתנה ⟸ כל מגדל מגיע לכל היותר לגובה המרבי בעמודה שלו.',s:`<p>הגובה המרבי בכל עמודה (מבט מלפנים): ${m(fv.join(', '))}. כל מגדל קיים ״מתמלא״ עד הגובה הזה:</p>${mini(numG(H.map(r=>r.map((v,c)=>v?fv[c]:0))),'אחרי ההוספה',true)}<p>${m(`${total(H.map(r=>r.map((v,c)=>v?fv[c]:0)))} − ${total(H)} = ${add}`)}</p>`}},
+sCube(){const H=randB(),n=Math.max(H.length,H[0].length,...H.flat()),t=total(H);return{lvl:'מתקדם',q:`<p>כמה קוביות צריך להוסיף כדי שהמבנה יהפוך לקובייה גדולה אחת (אורך, רוחב וגובה שווים)?</p>${isoFig(H)}`,f:[{l:'קוביות להוסיף',a:n**3-t}],h:'המימד הגדול ביותר של המבנה (אורך, רוחב או גובה) קובע את גודל הקובייה.',s:`<p>המימד הגדול: ${m(n)}. קובייה ${m(`${n}×${n}×${n} = ${n**3}`)}.</p><p>${m(`${n**3} − ${t} = ${n**3-t}`)}</p>`}}
+};
+function nCtx(){const c=pick([{w:'ציון במבחן',u:'נקודות',mu:[70,74,80],sd:[4,6,8,10]},{w:'גובה תלמידי השכבה',u:'ס״מ',mu:[164,168,172],sd:[4,6,8]},{w:'משקל תפוח בפרדס',u:'גרם',mu:[150,180,200],sd:[10,12,20]},{w:'זמן ההגעה לבית הספר',u:'דקות',mu:[20,30,40],sd:[4,6,8]},{w:'שכר חודשי במפעל',u:'₪',mu:[8000,9000,10000],sd:[400,500,1000]},{w:'משקל ביצה בלול',u:'גרם',mu:[52,58,60],sd:[4,6,10]}]);return{w:c.w,u:c.u,mu:pick(c.mu),sd:pick(c.sd)}}
+
+/* ============ CONTENT ============ */
+const T={};
+const g=(name,lvl)=>({gen:name,lvl});
+
+T.analytic={name:'הנדסה אנליטית',color:'var(--c1)',desc:'ישרים במערכת צירים: שיפוע, משוואת ישר, ישרים מקבילים ומאונכים, נקודות חיתוך, אמצע קטע, אורך קטע ושטחים. בבגרות השאלה בנויה בשלבים, וכל סעיף נשען על הקודם.',L:[
+{t:'שיפוע של ישר',b:`<p>השיפוע ${m('m')} מתאר כמה הישר ״מטפס״: בכמה y משתנה כשמתקדמים צעד אחד ימינה ב-x.</p>
+<div class="key">${m('m = (y₂ − y₁) / (x₂ − x₁)')}<br><small>מחסירים את ערכי y, ומחלקים בהפרש ערכי x (באותו סדר!)</small></div>
+<div class="fig">${plane({x:[-3,9],y:[-2,10],lines:[{m:2,b:-1}],pts:[[1,1,'A',-10,-6],[4,7,'B',-10,-6]],segs:[[1,1,4,1,'var(--c2)',1],[4,1,4,7,'var(--c3)',1]]})}
+<div style="flex:1;min-width:220px"><p>מ-${pt(1,1,'A')} ל-${pt(4,7,'B')}:</p><p>הולכים ימינה <b style="color:var(--c2)">3</b> ועולים <b style="color:var(--c3)">6</b>.</p><p>${m('m = (7 − 1)/(4 − 1) = 6/3 = 2')}</p></div></div>
+<h4>מה אומר הסימן של השיפוע?</h4>
+<table class="t"><tr><th>שיפוע</th><th>הישר</th></tr><tr><td>חיובי ${m('m > 0')}</td><td>עולה משמאל לימין</td></tr><tr><td>שלילי ${m('m < 0')}</td><td>יורד משמאל לימין</td></tr><tr><td>${m('m = 0')}</td><td>מאוזן (מקביל לציר x)</td></tr><tr><td>לא מוגדר</td><td>אנכי (מקביל לציר y)</td></tr></table>
+<div class="warn"><b>טעות נפוצה:</b> לחסר מספר שלילי. ${m('5 − (−3) = 8')}, לא 2. תמיד שמים סוגריים סביב מספר שלילי.</div>`,
+ex:[{lvl:'בסיס',q:`<p>חשבו את השיפוע בין ${pt(2,3,'A')} ל-${pt(6,11,'B')}.</p>`,f:[{l:'m =',a:2}],h:'הפרש ה-y חלקי הפרש ה-x.',s:`<p>${m('m = (11 − 3)/(6 − 2) = 8/4 = 2')}</p>`},
+{lvl:'בסיס',q:`<p>חשבו את השיפוע בין ${pt(-1,4,'A')} ל-${pt(3,-4,'B')}. האם הישר עולה או יורד?</p>`,f:[{l:'m =',a:-2},{l:'הישר',mc:['עולה','יורד'],a:1}],h:'שימו סוגריים סביב המספרים השליליים.',s:`<p>${m('m = (−4 − 4)/(3 − (−1)) = −8/4 = −2')}. שיפוע שלילי, הישר יורד.</p>`},g('slope'),g('slope')]},
+{t:'משוואת ישר y = mx + b',b:`<p>כל ישר (שאינו אנכי) אפשר לכתוב בצורה ${m('y = mx + b')}:</p>
+<ul><li>${m('m')}, המקדם של x, הוא <b>השיפוע</b>.</li><li>${m('b')}, המספר החופשי, הוא <b>נקודת החיתוך עם ציר y</b>: הנקודה ${m('(0, b)')}.</li></ul>
+<div class="box"><b>דוגמה</b>בישר ${m('y = −3x + 8')}: השיפוע ${m('−3')} (יורד), והוא חותך את ציר y ב-${pt(0,8)}.<br>בישר ${m('y = x − 2')}: לפני x אין מספר, כלומר המקדם הוא 1. השיפוע 1 (עולה), חיתוך עם ציר y ב-${pt(0,-2)}.</div>
+<p>הזיזו את המחוונים וראו איך כל פרמטר משנה את הישר:</p>
+<div class="wid" data-w="line"></div>
+<div class="tip">כדי לבדוק אם נקודה נמצאת על ישר: מציבים את ה-x שלה במשוואה. אם יוצא ה-y שלה, היא על הישר.</div>`,
+ex:[{lvl:'בסיס',q:`<p>איזה מהישרים הבאים <b>עולה</b>?</p>`,f:[{l:'',mc:[m('y = −2x + 5'),m('y = 3x − 1'),m('y = −x'),m('y = 4')],a:1}],h:'ישר עולה כשהשיפוע חיובי.',s:`<p>רק ל-${m('y = 3x − 1')} שיפוע חיובי (3). ${m('y = 4')} מאוזן.</p>`},
+{lvl:'בסיס',q:`<p>האם הנקודה ${pt(2,1)} נמצאת על הישר ${m('y = 3x − 5')}?</p>`,f:[{l:'',mc:['כן','לא'],a:0}],h:'מציבים x = 2.',s:`<p>${m('y = 3·2 − 5 = 1')}. יצא ה-y של הנקודה, ולכן היא על הישר.</p>`},g('readEq'),g('readEq')]},
+{t:'משוואת ישר לפי נקודה ושיפוע',b:`<p>כשיודעים את השיפוע ונקודה אחת על הישר, מציבים בנוסחה:</p>
+<div class="key">${m('y − y₁ = m(x − x₁)')}</div>
+<div class="box"><b>דוגמה פתורה</b>מצאו את משוואת הישר ששיפועו 2 ועובר דרך ${pt(8,4)}.
+<ol class="steps"><li>מציבים: ${m('y − 4 = 2(x − 8)')}</li><li>פותחים סוגריים (כפל ב-2): ${m('y − 4 = 2x − 16')}</li><li>מעבירים את ${m('−4')} אגף (הופך ל-${m('+4')}): ${m('y = 2x − 16 + 4')}</li><li>מכנסים: ${m('y = 2x − 12')}</li></ol></div>
+<div class="warn"><b>שימו לב לסימנים:</b> אם הנקודה היא ${pt(-2,1)}, אז ${m('y − 1 = m(x − (−2)) = m(x + 2)')}.</div>`,
+ex:[{lvl:'בסיס',q:`<p>מצאו את משוואת הישר העובר דרך ${pt(2,4)} ששיפועו ${m('−5')}.</p>`,f:[{l:'m =',a:-5},{l:'b =',a:14}],h:'y − 4 = −5(x − 2)',s:`<p>${m('y − 4 = −5(x − 2) = −5x + 10')} ⟸ ${m('y = −5x + 14')}</p>`},
+{lvl:'תרגול',q:`<p>מצאו את משוואת הישר העובר דרך ${pt(-2,4)} ששיפועו 3.</p>`,f:[{l:'m =',a:3},{l:'b =',a:10}],h:'x₁ = −2, ולכן בסוגריים יופיע x + 2.',s:`<p>${m('y − 4 = 3(x + 2) = 3x + 6')} ⟸ ${m('y = 3x + 10')}</p>`},g('linePS'),g('linePS')]},
+{t:'ישר דרך שתי נקודות',b:`<p>כשנתונות שתי נקודות ולא נתון שיפוע, עובדים בשני שלבים:</p>
+<ol class="steps"><li><b>מוצאים שיפוע</b> משתי הנקודות: ${m('m = (y₂ − y₁)/(x₂ − x₁)')}</li><li><b>מוצאים משוואה</b> עם השיפוע ואחת הנקודות (לא משנה איזו).</li></ol>
+<div class="box"><b>דוגמה פתורה</b>הישר עובר דרך ${pt(1,3,'A')} ו-${pt(3,7,'B')}.
+<ol class="steps"><li>${m('m = (7 − 3)/(3 − 1) = 4/2 = 2')}</li><li>עם A: ${m('y − 3 = 2(x − 1) = 2x − 2')} ⟸ ${m('y = 2x + 1')}</li><li>בדיקה עם B: ${m('2·3 + 1 = 7')} ✓</li></ol></div>
+<div class="tip">תמיד כדאי לבדוק עם הנקודה השנייה. זה לוקח חצי דקה וחוסך טעויות.</div>`,
+ex:[{lvl:'תרגול',q:`<p>מצאו את משוואת הישר העובר דרך ${pt(-2,5,'A')} ו-${pt(4,2,'B')}.</p>`,f:[{l:'m =',a:-.5},{l:'b =',a:4}],h:'השיפוע יוצא שבר.',s:`<p>${m('m = (2 − 5)/(4 − (−2)) = −3/6 = −½')}</p><p>${m('y − 2 = −½(x − 4) = −½x + 2')} ⟸ ${m('y = −½x + 4')}</p>`},g('line2P'),g('line2P')]},
+{t:'ישרים מקבילים לצירים',b:`<p>לישרים מאוזנים ואנכיים יש משוואה פשוטה במיוחד:</p>
+<div class="fig">${plane({x:[-2,10],y:[-2,9],lines:[{m:0,b:7,c:'var(--c1)'},{x:3,c:'var(--c3)'}],pts:[[0,7,'',10,-8],[3,0,'',10,14]]})}
+<div style="flex:1;min-width:220px"><p><b style="color:var(--c1)">ישר מקביל לציר x</b> (מאוזן): לכל הנקודות אותו y. אם הוא חותך את ציר y ב-${pt(0,7)}, המשוואה ${m('y = 7')}.</p><p><b style="color:var(--c3)">ישר מקביל לציר y</b> (אנכי): לכל הנקודות אותו x. אם הוא חותך את ציר x ב-${pt(3,0)}, המשוואה ${m('x = 3')}.</p></div></div>
+<div class="tip">בשאלות על מלבן או ריבוע עם צלעות מקבילות לצירים, הקודקודים ״משתפים״ שיעורים: לשני קודקודים על צלע מאוזנת אותו y, ועל צלע אנכית אותו x.</div>`,
+ex:[{lvl:'בסיס',q:`<p>הישר ${m('x = −3')} הוא:</p>`,f:[{l:'',mc:['מקביל לציר x','מקביל לציר y','עובר בראשית הצירים'],a:1}],h:'x קבוע: כל הנקודות באותו ״טור״.',s:'<p>x קבוע, לכן הישר אנכי, מקביל לציר y.</p>'},
+{lvl:'תרגול',q:`<p>ABCD מלבן. ${pt(5,3,'A')}, ${pt(5,1,'C')}, ${pt(10,1,'D')}. הצלע AC מקבילה לציר y והצלע CD מקבילה לציר x.</p><div class="fig">${plane({x:[-1,12],y:[-1,5],segs:[[5,3,10,3],[10,3,10,1],[10,1,5,1],[5,1,5,3]],pts:[[5,3,'A',-10,-6],[10,3,'B',10,-6],[5,1,'C',-10,14],[10,1,'D',10,14]]})}</div><ol><li>מצאו את שיעורי B.</li><li>מה משוואת AB? (${m('y = ?')})</li><li>מה משוואת BD? (${m('x = ?')})</li></ol>`,f:[{l:'1. x של B',a:10},{l:'1. y של B',a:3},{l:'2. y =',a:3},{l:'3. x =',a:10}],h:'B נמצא ״מעל״ D (אותו x) ובגובה של A (אותו y).',s:`<p>${pt(10,3,'B')}. AB מאוזן: ${m('y = 3')}. BD אנכי: ${m('x = 10')}. (וגם AC: ${m('x = 5')}, CD: ${m('y = 1')})</p>`},
+{lvl:'תרגול',q:`<p>ABDC ריבוע, ${pt(1,5,'A')}, ${pt(10,5,'B')}, ${pt(1,-4,'C')}. הצלע AC מקבילה לציר y. מצאו את הקודקוד D ואת משוואת הצלע CD.</p>`,f:[{l:'x של D',a:10},{l:'y של D',a:-4},{l:'CD: y =',a:-4}],h:'D מתחת ל-B ובגובה של C.',s:`<p>${pt(10,-4,'D')}, ו-CD: ${m('y = −4')}.</p>`}]},
+{t:'ישרים מקבילים ומאונכים',b:`<h4>מקבילים</h4><p>לישרים מקבילים <b>אותו שיפוע</b>: ${m('m₁ = m₂')}. למשל ${m('y = 2x + 1')} ו-${m('y = 2x − 7')}.</p>
+<h4>מאונכים</h4><p>ישרים מאונכים (זווית של 90°) מקיימים ${m('m₁ · m₂ = −1')}. בפועל עושים <b>״הופכי ונגדי״</b>:</p>
+<ol class="steps"><li>כותבים את השיפוע כשבר (מספר שלם: מוסיפים 1 במכנה): ${m('2 = 2/1')}</li><li>הופכים את השבר: ${m('1/2')}</li><li>מחליפים סימן: ${m('−½')}</li></ol>
+<table class="t"><tr><th>שיפוע</th><th>מאונך</th></tr><tr><td>${m('2')}</td><td>${m('−½')}</td></tr><tr><td>${m('−4')}</td><td>${m('¼')}</td></tr><tr><td>${m('⅔')}</td><td>${m('−3/2')}</td></tr><tr><td>${m('−1')}</td><td>${m('1')}</td></tr></table>
+<div class="box"><b>דוגמה פתורה</b>במלבן, משוואת הצלע AB היא ${m('y = −2x + 1')}, ו-${pt(2,6,'C')}. מצאו את משוואת BC.
+<ol class="steps"><li>במלבן BC מאונכת ל-AB, לכן השיפוע הופכי ונגדי ל-${m('−2')}: ${m('m = ½')}</li><li>${m('y − 6 = ½(x − 2) = ½x − 1')}</li><li>${m('y = ½x + 5')}</li></ol></div>
+<div class="tip"><b>בבגרות:</b> ״הוכיחו שהמשולש ישר זווית״ = מחשבים שני שיפועים ומראים שהמכפלה שלהם ${m('−1')}.</div>`,
+ex:[{lvl:'בסיס',q:`<p>מה השיפוע של ישר המאונך ל-${m('y = −4x + 1')}?</p>`,f:[{l:'m =',a:.25}],h:'הופכי ונגדי ל-−4.',s:`<p>${m('−4 = −4/1')} ⟸ הופכים ${m('−1/4')} ⟸ מחליפים סימן ${m('¼')}</p>`},
+{lvl:'תרגול',q:`<p>הבסיס התחתון של טרפז מונח על הישר ${m('y = −4x + 7')}. הנקודה ${pt(8,9)} נמצאת על הבסיס העליון. מצאו את משוואת הבסיס העליון.</p>`,f:[{l:'m =',a:-4},{l:'b =',a:41}],h:'בסיסי טרפז מקבילים.',s:`<p>מקביל ⟸ ${m('m = −4')}. ${m('y − 9 = −4(x − 8) = −4x + 32')} ⟸ ${m('y = −4x + 41')}</p>`},
+g('perpSlope'),g('parallel'),g('perpLine'),g('perpLine')]},
+{t:'חיתוך עם הצירים',b:`<div class="key"><b>חיתוך עם ציר y:</b> מציבים ${m('x = 0')}.<br><b>חיתוך עם ציר x:</b> מציבים ${m('y = 0')} ופותרים.</div>
+<div class="box"><b>דוגמה פתורה</b>הישר ${m('y = 2x + 6')}.
+<p><b>ציר y:</b> ${m('y = 2·0 + 6 = 6')} ⟸ ${pt(0,6)}</p><p><b>ציר x:</b> ${m('0 = 2x + 6 ⟸ −6 = 2x ⟸ x = −3')} ⟸ ${pt(-3,0)}</p></div>
+<div class="tip">דרך לזכור: על ציר y, ה-x תמיד 0. על ציר x, ה-y תמיד 0.</div>`,
+ex:[{lvl:'בסיס',q:`<p>מצאו את נקודות החיתוך של ${m('y = −2x + 8')} עם הצירים.</p>`,f:[{l:'ציר y: y =',a:8},{l:'ציר x: x =',a:4}],h:'x = 0 ואחר כך y = 0.',s:`<p>${pt(0,8)}, ו-${m('0 = −2x + 8 ⟸ x = 4')}: ${pt(4,0)}.</p>`},g('axes'),g('axes'),g('triArea')]},
+{t:'נקודת חיתוך של שני ישרים',b:`<p>בנקודת החיתוך שני הישרים נותנים אותו y, לכן <b>משווים</b> בין המשוואות.</p>
+<div class="box"><b>דוגמה פתורה</b>מצאו את נקודת החיתוך של ${m('y = 2x − 4')} ו-${m('y = −x + 5')}.
+<ol class="steps"><li>משווים: ${m('2x − 4 = −x + 5')}</li><li>נעלמים לצד אחד, מספרים לצד השני: ${m('2x + x = 5 + 4')} ⟸ ${m('3x = 9')} ⟸ ${m('x = 3')}</li><li>מציבים באחת המשוואות: ${m('y = 2·3 − 4 = 2')}</li><li>נקודת החיתוך ${pt(3,2)}</li></ol></div>
+<div class="fig">${plane({x:[-2,8],y:[-5,7],lines:[{m:2,b:-4,c:'var(--c1)'},{m:-1,b:5,c:'var(--c3)'}],pts:[[3,2,'(3,2)',22,-6]]})}</div>
+<div class="tip">ישר מקביל לציר (כמו ${m('y = 4')}) הוא הכי קל: פשוט מציבים את המספר במשוואה השנייה.</div>`,
+ex:[{lvl:'בסיס',q:`<p>מצאו את נקודת החיתוך של ${m('y = −2x + 3')} ו-${m('y = 3x − 7')}.</p>`,f:[{l:'x =',a:2},{l:'y =',a:-1}],h:'−2x + 3 = 3x − 7',s:`<p>${m('−5x = −10 ⟸ x = 2')}, ${m('y = −4 + 3 = −1')} ⟸ ${pt(2,-1)}</p>`},g('inter'),g('inter')]},
+{t:'אמצע קטע וקצה קטע',b:`<div class="key"><b>אמצע קטע:</b> ${m('x_M = (x₁ + x₂)/2 ,  y_M = (y₁ + y₂)/2')}</div>
+<div class="box"><b>דוגמה</b>הקצוות ${pt(4,5)} ו-${pt(8,9)}: ${m('x = (4+8)/2 = 6, y = (5+9)/2 = 7')} ⟸ האמצע ${pt(6,7)}.</div>
+<h4>מציאת קצה חסר</h4><p>כשנתונים קצה אחד ${m('A')} והאמצע ${m('M')}: מה שעשינו מ-A ל-M, עושים שוב מ-M.</p>
+<div class="fig">${plane({x:[-8,4],y:[-5,5],segs:[[2,3,-6,-3]],pts:[[2,3,'A',10,-6],[-2,0,'M',-6,-10],[-6,-3,'B',-12,-4]]})}
+<div style="flex:1;min-width:220px"><p>${pt(2,3,'A')}, ${pt(-2,0,'M')}</p><p>מ-A ל-M: ב-x ${m('−4')}, ב-y ${m('−3')}.</p><p>ממשיכים מ-M: ${m('B = (−2 − 4, 0 − 3) = (−6, −3)')}</p><p>או בנוסחה: ${m('x_B = 2x_M − x_A')}</p></div></div>
+<div class="tip"><b>בבגרות:</b> ״נקודת מפגש האלכסונים״ במקבילית, מלבן, מעוין או ריבוע היא אמצע של כל אחד מהאלכסונים.</div>`,
+ex:[{lvl:'בסיס',q:`<p>מצאו את אמצע הקטע בין ${pt(4,5)} ל-${pt(8,9)}.</p>`,f:[{l:'x =',a:6},{l:'y =',a:7}],h:'ממוצע של ה-x, ממוצע של ה-y.',s:`<p>${pt(6,7)}</p>`},g('mid'),g('end'),g('end')]},
+{t:'אורך קטע',b:`<p>המרחק בין שתי נקודות מחושב לפי פיתגורס:</p><div class="key">${m('d = √((x₂ − x₁)² + (y₂ − y₁)²)')}</div>
+<div class="box"><b>דוגמה פתורה</b>האורך בין ${pt(4,-1)} ל-${pt(-3,2)}:
+<p>${m('d = √((−3 − 4)² + (2 − (−1))²) = √(49 + 9) = √58 ≈ 7.62')}</p></div>
+<h4>למה זה משמש בבגרות?</h4><ul><li><b>היקף</b> משולש או מרובע: מחשבים את כל הצלעות ומחברים.</li><li><b>משולש שווה שוקיים:</b> מראים ששתי צלעות שוות באורכן.</li><li><b>שטח</b> של משולש ישר זווית: מחשבים את שני הניצבים.</li></ul>
+<div class="warn">הריבוע תמיד חיובי: ${m('(−7)² = 49')}. במחשבון הקלידו עם סוגריים.</div>`,
+ex:[{lvl:'תרגול',q:`<p>במשולש ${pt(0,0,'A')}, ${pt(4,3,'B')}, ${pt(8,0,'C')}. חשבו את AB ואת BC. האם המשולש שווה שוקיים?</p>`,f:[{l:'AB =',a:5},{l:'BC =',a:5},{l:'',mc:['כן','לא'],a:0}],h:'פיתגורס פעמיים.',s:`<p>${m('AB = √(4² + 3²) = 5')}, ${m('BC = √(4² + (−3)²) = 5')}. שתי צלעות שוות ⟸ שווה שוקיים.</p>`},g('dist'),g('dist')]},
+{t:'שטחים במערכת צירים',b:`<p>כדי לחשב שטח צריך אורכי צלעות וגבהים. הכי נוח כשצלע מונחת על ציר או מקבילה לציר: אז האורך הוא פשוט הפרש.</p>
+<table class="t"><tr><th>צורה</th><th>שטח</th></tr><tr><td>משולש</td><td>${m('(צלע · גובה)/2')}</td></tr><tr><td>משולש ישר זווית</td><td>${m('(ניצב · ניצב)/2')}</td></tr><tr><td>מלבן</td><td>${m('אורך · רוחב')}</td></tr><tr><td>טרפז</td><td>${m('((a + b) · h)/2')}</td></tr></table>
+<div class="box"><b>דוגמה פתורה</b>${pt(-6,0,'A')}, ${pt(10,8,'B')}, ${pt(14,0,'C')}. חשבו את שטח המשולש ABC.
+<div class="fig">${plane({x:[-8,16],y:[-2,10],poly:[{p:[[-6,0],[10,8],[14,0]]}],segs:[[-6,0,10,8],[10,8,14,0],[10,8,10,0,'var(--c2)',1]],pts:[[-6,0,'A',-4,16],[10,8,'B',0,-10],[14,0,'C',6,16]]})}</div>
+<p>AC על ציר x: ${m('AC = 14 − (−6) = 20')}. הגובה מ-B לציר x הוא ה-y של B: 8.</p><p>${m('S = 20 · 8 / 2 = 80')}</p></div>
+<div class="tip">משולש ישר זווית שאינו מונח על ציר: מחשבים את שני הניצבים בנוסחת אורך קטע.</div>`,
+ex:[{lvl:'תרגול',q:`<p>טרפז שקודקודיו ${pt(0,0)}, ${pt(10,0)}, ${pt(7,4)}, ${pt(2,4)}. חשבו את שטחו.</p>`,f:[{l:'שטח =',a:30}],h:'הבסיסים מאוזנים: הפרש ה-x. הגובה: הפרש ה-y.',s:`<p>בסיסים: 10 ו-5. גובה 4. ${m('S = (10 + 5)·4/2 = 30')}</p>`},g('triArea')]},
+{t:'שאלות ברמת בגרות',b:`<p>שאלת בגרות בנושא בנויה כשרשרת: כל סעיף מוסיף נקודה או ישר שישמשו בהמשך. לפני שמתחילים:</p>
+<ol class="steps"><li>מסמנים בשרטוט כל נתון (קודקוד על ציר x ⟸ ${m('y = 0')}; על ציר y ⟸ ${m('x = 0')}).</li><li>מזהים מילות מפתח: ״מאונך״ ⟸ הופכי ונגדי. ״מקביל״ ⟸ אותו שיפוע. ״אמצע״ ⟸ נוסחת אמצע. ״מפגש״ ⟸ השוואת משוואות.</li><li>כותבים כל שלב. גם חישוב במחשבון.</li></ol>`,
+ex:[
+{lvl:'בגרות',q:`<p>במרובע OABC הקודקוד A נמצא על ציר y, הקודקוד C על ציר x, ו-O ראשית הצירים. האלכסון AC מאונך לאלכסון OB. משוואת האלכסון AC: ${m('y = −½x + 15')}.</p><div class="fig">${plane({x:[-3,33],y:[-3,27],segs:[[0,0,0,15],[0,15,12,24],[12,24,30,0],[30,0,0,0],[0,15,30,0,'var(--c1)',1],[0,0,12,24,'var(--c1)',1]],pts:[[0,0,'O',-10,14],[0,15,'A',-12,0],[12,24,'B',0,-10],[30,0,'C',0,16],[6,12,'E',12,10]]})}</div><ol><li>מצאו את שיעורי A ו-C.</li><li>מצאו את משוואת OB.</li><li>E היא נקודת החיתוך של האלכסונים. מצאו אותה.</li><li>E היא אמצע OB. מצאו את B.</li><li>מצאו את היקף המרובע.</li></ol>`,f:[{l:'1. A: y',a:15},{l:'1. C: x',a:30},{l:'2. שיפוע OB',a:2},{l:'2. b של OB',a:0},{l:'3. E: x',a:6},{l:'3. E: y',a:12},{l:'4. B: x',a:12},{l:'4. B: y',a:24},{l:'5. היקף',a:90}],h:'A: x = 0 ב-AC. C: y = 0. OB מאונך ל-AC ועובר בראשית.',s:`<p>1. ${m('x = 0 ⟸ y = 15')}: ${pt(0,15,'A')}. ${m('0 = −½x + 15 ⟸ x = 30')}: ${pt(30,0,'C')}.</p><p>2. מאונך ל-${m('−½')} ⟸ ${m('m = 2')}, דרך ${pt(0,0)}: ${m('y = 2x')}.</p><p>3. ${m('2x = −½x + 15 ⟸ 2.5x = 15 ⟸ x = 6')}, ${m('y = 12')}: ${pt(6,12,'E')}.</p><p>4. ${m('B = (2·6 − 0, 2·12 − 0) = (12, 24)')}.</p><p>5. ${m('OA = 15')}, ${m('AB = √(12² + 9²) = 15')}, ${m('BC = √(18² + 24²) = 30')}, ${m('OC = 30')}. היקף ${m('90')}.</p>`},
+{lvl:'בגרות',q:`<p>במשולש שווה שוקיים ABC (AB = AC), AE הוא הגובה לבסיס BC. הקודקוד C על ציר x. נתון ${pt(4,14,'A')}, ${pt(0,2,'E')}.</p><div class="fig">${plane({x:[-9,9],y:[-2,24],segs:[[-6,4,4,14],[4,14,6,0],[6,0,-6,4],[4,14,0,2,'var(--c1)',1],[-6,4,0,22,'var(--c2)',1]],pts:[[4,14,'A',10,-4],[0,2,'E',10,12],[6,0,'C',6,16],[-6,4,'B',-10,-6],[0,22,'F',-12,0]]})}</div><ol><li>מצאו את שיפוע AE ואת משוואת BC.</li><li>מצאו את שיעורי C.</li><li>מצאו את שיעורי B.</li><li>דרך B העבירו ישר מקביל ל-AE, החותך את ציר y ב-F. מצאו את משוואת BF.</li><li>מצאו את היקף המשולש FBE (עגלו לעשירית).</li></ol>`,f:[{l:'1. שיפוע AE',a:3},{l:'1. BC: m',a:-1/3},{l:'1. BC: b',a:2},{l:'2. C: x',a:6},{l:'3. B: x',a:-6},{l:'3. B: y',a:4},{l:'4. BF: m',a:3},{l:'4. BF: b',a:22},{l:'5. היקף',a:45.3,t:.15}],h:'בשווה שוקיים הגובה לבסיס הוא גם תיכון: E אמצע BC.',s:`<p>1. ${m('m_AE = (14 − 2)/(4 − 0) = 3')}. BC מאונך ⟸ ${m('m = −⅓')}, דרך E: ${m('y = −⅓x + 2')}.</p><p>2. ${m('0 = −⅓x + 2 ⟸ x = 6')}: ${pt(6,0,'C')}.</p><p>3. E אמצע BC: ${m('B = (2·0 − 6, 2·2 − 0) = (−6, 4)')}.</p><p>4. מקביל ⟸ ${m('m = 3')}: ${m('y − 4 = 3(x + 6) ⟸ y = 3x + 22')}, ו-${pt(0,22,'F')}.</p><p>5. ${m('FB = √(36 + 324) ≈ 18.97')}, ${m('BE = √(36 + 4) ≈ 6.32')}, ${m('FE = 20')}. היקף ${m('≈ 45.3')}.</p>`},
+{lvl:'בגרות',q:`<p>במשולש ABC הקודקודים A ו-C על ציר x. משוואת AB: ${m('y = ½x + 3')}. שיעור ה-y של B הוא 8, ונתון ${pt(14,0,'C')}.</p><div class="fig">${plane({x:[-8,16],y:[-2,10],segs:[[-6,0,10,8],[10,8,14,0],[14,0,-6,0],[4,5,14,0,'var(--c2)',1],[4,5,4,0,'var(--c3)',1]],pts:[[-6,0,'A',-4,16],[10,8,'B',0,-10],[14,0,'C',6,16],[4,5,'E',-6,-10],[4,0,'F',0,16]]})}</div><ol><li>מצאו את A ואת שיעור ה-x של B.</li><li>הוכיחו ש-AB ⊥ BC (מצאו את שיפוע BC).</li><li>הנקודה E על AB, ושיפוע EC הוא ${m('−½')}. מצאו את E.</li><li>חשבו את שטח המשולש EBC.</li><li>F על ציר x כך ש-EF מקביל לציר y. חשבו את שטח המרובע FEBC.</li></ol>`,f:[{l:'1. A: x',a:-6},{l:'1. B: x',a:10},{l:'2. שיפוע BC',a:-2},{l:'3. E: x',a:4},{l:'3. E: y',a:5},{l:'4. שטח EBC',a:30},{l:'5. שטח FEBC',a:55}],h:'ב-4: הזווית ב-B ישרה, אז EB ו-BC הם ניצבים.',s:`<p>1. ${m('0 = ½x + 3 ⟸ x = −6')}; ${m('8 = ½x + 3 ⟸ x = 10')}.</p><p>2. ${m('m_BC = (0 − 8)/(14 − 10) = −2')}, ${m('½ · (−2) = −1')} ⟸ מאונכים.</p><p>3. EC: ${m('y = −½(x − 14) = −½x + 7')}. משווים: ${m('½x + 3 = −½x + 7 ⟸ x = 4, y = 5')}.</p><p>4. ${m('EB = √(36 + 9) = √45')}, ${m('BC = √(16 + 64) = √80')}. ${m('S = √45·√80/2 = 60/2 = 30')}.</p><p>5. ${pt(4,0,'F')}. ${m('S_FEC = 10·5/2 = 25')}, ולכן ${m('25 + 30 = 55')}.</p>`},
+{lvl:'בגרות',q:`<p>במקבילית ABCD, האלכסון AC מונח על הישר ${m('y = −x + 6')} והאלכסון BD על הישר ${m('x = 4')}. M נקודת מפגש האלכסונים. הצלע CD מונחת על הישר ${m('y = −4')}.</p><div class="fig">${plane({x:[-4,12],y:[-6,10],segs:[[-2,8,4,8],[4,8,10,-4],[10,-4,4,-4],[4,-4,-2,8],[-2,8,10,-4,'var(--c1)',1],[4,8,4,-4,'var(--c1)',1]],pts:[[-2,8,'A',-10,-4],[4,8,'B',8,-8],[10,-4,'C',10,14],[4,-4,'D',-8,14],[4,2,'M',12,-4]]})}</div><ol><li>מצאו את M.</li><li>מצאו את D ואת C.</li><li>מצאו את A ואת B.</li><li>חשבו את שטח המשולש ADC.</li></ol>`,f:[{l:'1. M: x',a:4},{l:'1. M: y',a:2},{l:'2. D: y',a:-4},{l:'2. C: x',a:10},{l:'3. A: x',a:-2},{l:'3. A: y',a:8},{l:'3. B: y',a:8},{l:'4. שטח',a:36}],h:'באמצע הקטע: M אמצע AC וגם אמצע BD.',s:`<p>1. מציבים ${m('x = 4')}: ${m('y = 2')}, ${pt(4,2,'M')}.</p><p>2. D על ${m('x = 4')} ועל ${m('y = −4')}: ${pt(4,-4,'D')}. C: ${m('−x + 6 = −4 ⟸ x = 10')}, ${pt(10,-4,'C')}.</p><p>3. ${m('A = 2M − C = (−2, 8)')}, ${m('B = 2M − D = (4, 8)')}.</p><p>4. ${m('DC = 6')}, הגובה מ-A ל-${m('y = −4')} הוא 12: ${m('6·12/2 = 36')}.</p>`},
+{lvl:'בגרות',q:`<p>במלבן ABCD, הצלע BC מונחת על ${m('y = ½x + 4')} והצלע CD על ${m('y = −2x + 24')}. A על ציר x ו-B על ציר y.</p><div class="fig">${plane({x:[-2,12],y:[-2,10],segs:[[2,0,0,4],[0,4,8,8],[8,8,10,4],[10,4,2,0],[2,0,8,8,'var(--c1)',1]],pts:[[2,0,'A',0,16],[0,4,'B',-12,-2],[8,8,'C',4,-10],[10,4,'D',12,6],[5,4,'M',-2,-10]]})}</div><ol><li>מצאו את B.</li><li>מצאו את משוואת AB ואת A.</li><li>חשבו את שטח המלבן.</li><li>M מפגש האלכסונים. מצאו את M.</li><li>מצאו את D.</li></ol>`,f:[{l:'1. B: y',a:4},{l:'2. AB: m',a:-2},{l:'2. AB: b',a:4},{l:'2. A: x',a:2},{l:'3. שטח',a:40},{l:'4. M: x',a:5},{l:'4. M: y',a:4},{l:'5. D: x',a:10},{l:'5. D: y',a:4}],h:'במלבן AB ⊥ BC. כדי לחשב שטח צריך גם את C.',s:`<p>1. ${pt(0,4,'B')}. 2. ${m('m = −2')}: ${m('y = −2x + 4')}, ${pt(2,0,'A')}.</p><p>3. C: ${m('½x + 4 = −2x + 24 ⟸ x = 8')}, ${pt(8,8,'C')}. ${m('AB = √20')}, ${m('BC = √80')}, ${m('S = √1600 = 40')}.</p><p>4. M אמצע AC: ${pt(5,4,'M')}. 5. ${m('D = 2M − B = (10, 4)')}.</p>`}]}
+]};
+
+T.normal={name:'התפלגות נורמלית',color:'var(--c2)',desc:'גרף הפעמון: ממלאים אותו לפי ממוצע וסטיית תקן, סופרים אחוזים, מוצאים סטיית תקן וממוצע, עוברים מאחוז למספר פריטים, וציון תקן. בגרף של שאלון 372 כל קפיצה היא חצי סטיית תקן.',L:[
+{t:'גרף הפעמון',b:`<p>הרבה נתונים בטבע ובחברה (גבהים, ציונים, משקלים) מתפלגים <b>נורמלית</b>: רוב הערכים קרובים לממוצע, ומעט מאוד רחוקים ממנו. בשאלון 372 הגרף מופיע תמיד בצורה הזו:</p>
+${bell({lab:['','','','','','','μ','','','','','','']})}
+<h4>חוקים שתמיד נכונים</h4><ol class="steps"><li>סכום כל האחוזים 100%. חצי גרף (משמאל או מימין לממוצע) = <b>50%</b>.</li><li>הממוצע תמיד <b>באמצע</b> הגרף.</li><li>המרחק בין כל שתי שנתות סמוכות = <b>חצי סטיית תקן</b>.</li><li>הגרף סימטרי: מהאמצע החוצה ${m('19, 15, 9, 5, 1.5, 0.5')} לשני הצדדים.</li></ol>
+<div class="box"><b>דוגמה: מילוי הגרף</b>ממוצע 80, סטיית תקן 6. חצי סטיית תקן = 3. מהאמצע קופצים ${m('+3')} ימינה ו-${m('−3')} שמאלה:${bell({lab:labs(80,6)})}</div>
+<p>נסו בעצמכם. הזינו ממוצע וסטיית תקן ובחרו תחום:</p><div class="wid" data-w="bell"></div>`,
+ex:[{lvl:'בסיס',q:'<p>איזה אחוז מהנתונים נמצא מעל הממוצע?</p>',f:[{l:'%',a:50}],h:'הגרף סימטרי.',s:'<p>חצי מהגרף: 50%.</p>'},
+{lvl:'בסיס',q:'<p>המרחק בין שתי שנתות סמוכות בגרף שווה ל:</p>',f:[{l:'',mc:['סטיית תקן אחת','חצי סטיית תקן','הממוצע','19%'],a:1}],h:'כך בנוי הגרף של שאלון 372.',s:'<p>חצי סטיית תקן.</p>'},
+{lvl:'בסיס',q:`<p>בחנות נמכרים בממוצע 650 זוגות נעליים ביום, עם סטיית תקן 10. מה הערכים בשנתה שמימין לממוצע ובשנתה הקיצונית משמאל?</p>`,f:[{l:'מימין לממוצע',a:655},{l:'הקיצונית משמאל',a:620}],h:'חצי סטיית תקן = 5. יש 6 קפיצות מהאמצע לקצה.',s:`${bell({lab:labs(650,10)})}<p>${m('650 + 5 = 655')}, ${m('650 − 6·5 = 620')}</p>`},g('nTicks'),g('nTicks')]},
+{t:'אחוזים והסתברות',b:`<p>אחרי שמילאנו את הגרף, סופרים אחוזים לפי <b>כיוון</b>:</p>
+<table class="t"><tr><th>מילים בשאלה</th><th>סופרים</th></tr><tr><td>יותר / גבוה / כבד / מעל</td><td>מהערך <b>ימינה</b></td></tr><tr><td>פחות / נמוך / קל / מתחת</td><td>מהערך <b>שמאלה</b></td></tr><tr><td>בין ... לבין ...</td><td>בין שני הערכים</td></tr></table>
+<div class="box"><b>דוגמה פתורה</b>ממוצע 80, סטיית תקן 6. מה אחוז התלמידים שקיבלו <b>יותר מ-83</b>?${bell({lab:labs(80,6),sh:[7,12]})}
+<p>${m('15% + 9% + 5% + 1.5% + 0.5% = 31%')}</p></div>
+<h4>הסתברות</h4><p>כשהשאלה אומרת ״בוחרים באקראי... מה ההסתברות״, התשובה היא <b>האחוז חלקי 100</b>.</p><div class="box"><b>דוגמה</b>ההסתברות שתלמיד קיבל בין 77 ל-86: ${m('19% + 19% + 15% = 53%')} ⟸ ${m('0.53')}</div>
+<div class="warn">״מה האחוז״ ⟸ עונים באחוזים. ״מה ההסתברות״ ⟸ עונים במספר בין 0 ל-1. זו טעות שעולה נקודות.</div>`,
+ex:[{lvl:'תרגול',q:'<p>במשק, משקל ביצה מתפלג נורמלית עם ממוצע 42 גרם וסטיית תקן 4. בוחרים ביצה באקראי.</p><ol><li>מה האחוז שהיא שוקלת יותר מ-50 גרם?</li><li>מה ההסתברות שהיא שוקלת יותר מ-32 גרם אבל פחות מ-42?</li><li>מה האחוז שהיא שוקלת יותר מ-38 גרם?</li></ol>',f:[{l:'1. %',a:2},{l:'2. הסתברות',a:.495,t:.0005},{l:'3. %',a:84}],h:'חצי סטיית תקן = 2. 50 הוא 4 קפיצות מעל הממוצע.',s:`${bell({lab:labs(42,4)})}<p>1. ${m('1.5 + 0.5 = 2%')}. 2. מ-32 עד 42: ${m('1.5 + 5 + 9 + 15 + 19 = 49.5%')} ⟸ ${m('0.495')}. 3. ${m('15 + 19 + 50 = 84%')}</p>`},g('nPct'),g('nPct'),g('nProb'),g('nProb')]},
+{t:'מציאת סטיית תקן וממוצע',b:`<p>לפעמים חסר נתון, ובמקומו נתון אחוז. הדרך: <b>סופרים אחוזים מהקצה</b> עד שמגיעים לאחוז הנתון, וכך יודעים איפה הערך יושב בגרף.</p>
+<h4>אחוזים מצטברים מהקצה (כדאי לזכור)</h4>
+<table class="t"><tr><th>מהקצה</th><td>0.5%</td><td>2%</td><td>7%</td><td>16%</td><td>31%</td><td>50%</td></tr><tr><th>מרחק מהממוצע</th><td>2.5σ</td><td>2σ</td><td>1.5σ</td><td>1σ</td><td>0.5σ</td><td>0</td></tr></table>
+<div class="box"><b>דוגמה פתורה: ממוצע וסטיית תקן</b>גיל העובדים מתפלג נורמלית. 16% מהעובדים מבוגרים מ-55, ו-31% צעירים מ-40.
+<ol class="steps"><li>16% מימין ⟸ 55 נמצא סטיית תקן אחת (2 קפיצות) מעל הממוצע.</li><li>31% משמאל ⟸ 40 נמצא חצי סטיית תקן (קפיצה אחת) מתחת לממוצע.</li><li>בין 40 ל-55 יש 3 קפיצות: ${m('(55 − 40)/3 = 5')} = חצי סטיית תקן.</li><li>סטיית תקן ${m('10')}. ממלאים: הממוצע ${m('40 + 5 = 45')}.</li></ol>${bell({lab:labs(45,10)})}</div>`,
+ex:[{lvl:'תרגול',q:'<p>משקל בורקס במאפייה מתפלג נורמלית. 2% מהבורקסים שוקלים יותר מ-120 גרם, ו-31% שוקלים יותר מ-111 גרם. מצאו את הממוצע ואת סטיית התקן.</p>',f:[{l:'ממוצע',a:108},{l:'סטיית תקן',a:6}],h:'120 בשנתה של 2%, ו-111 בשנתה של 31%: ביניהן 3 קפיצות.',s:`<p>${m('(120 − 111)/3 = 3')} = חצי סטיית תקן ⟸ ${m('σ = 6')}. 111 קפיצה אחת מעל הממוצע ⟸ ${m('μ = 108')}.</p>${bell({lab:labs(108,6)})}`},
+{lvl:'תרגול',q:'<p>ציוני מבחן מתפלגים נורמלית. 16% מהנבחנים קיבלו פחות מ-530, ו-16% קיבלו יותר מ-650. מצאו את הממוצע ואת סטיית התקן.</p>',f:[{l:'ממוצע',a:590},{l:'סטיית תקן',a:60}],h:'סימטרי: הממוצע בדיוק באמצע בין 530 ל-650.',s:`<p>${m('μ = (530 + 650)/2 = 590')}. 530 הוא סטיית תקן אחת מתחת: ${m('σ = 60')}.</p>`},g('nSd'),g('nSd'),g('nMuSd'),g('nMuSd')]},
+{t:'מאחוז למספר פריטים',b:`<p>כשנותנים כמות כוללת (״בכיתה 50 תלמידים״, ״בלול 4,800 ביצים״), אפשר לעבור מאחוז למספר.</p>
+<div class="key"><b>חלק מתוך השלם:</b> הסתברות × סך הכול<br><b>השלם מתוך חלק:</b> מספר הפריטים בחלק ÷ הסתברות</div>
+<div class="box"><b>דוגמה 1</b>בכיתה 50 תלמידים, ול-16% מהם מידת נעליים גדולה מ-44. כמה תלמידים? ${m('50 · 0.16 = 8')}</div>
+<div class="box"><b>דוגמה 2</b>ל-4 תלמידים מידת נעליים גדולה מ-43, וזה 16% מהכיתה. כמה בכיתה? ${m('4 ÷ 0.16 = 25')}</div>
+<h4>חישוב אריזות</h4><p>לפעמים השאלה ממשיכה: ״הביצים הגדולות נארזות בתבניות של 12. כמה תבניות?״ ⟸ מחלקים את מספר הפריטים בכמות באריזה.</p>`,
+ex:[{lvl:'תרגול',q:'<p>אורך מלפפונים בחממה מתפלג נורמלית עם ממוצע 8 ס״מ. 16% מהמלפפונים ארוכים מ-11 ס״מ. בחממה 15,000 מלפפונים.</p><ol><li>מה סטיית התקן?</li><li>כמה מלפפונים ארוכים מ-12.5 ס״מ?</li></ol>',f:[{l:'1. סטיית תקן',a:3},{l:'2. מלפפונים',a:1050}],h:'12.5 הוא 1.5 סטיות תקן מעל הממוצע.',s:`<p>1. 16% ⟸ סטיית תקן אחת: ${m('11 − 8 = 3')}. 2. 12.5 ⟸ 7%: ${m('15000 · 0.07 = 1050')}</p>`},g('nCount'),g('nCount'),g('nTotal'),g('nTotal')]},
+{t:'ציון תקן',b:`<p>ציון תקן (${m('z')}) אומר <b>כמה סטיות תקן</b> הערך רחוק מהממוצע. חיובי = מעל הממוצע, שלילי = מתחת.</p>
+<div class="key">${m('z = (x − μ)/σ')} <small>(בדף הנוסחאות)</small><br>${m('x = z · σ + μ')} <small>(לא בדף, כדאי לזכור)</small></div>
+<div class="box"><b>דוגמה פתורה</b>משקל זיתים: ממוצע 43 גרם, סטיית תקן 10. זית מעל 53 גרם נחשב ״גדול״. לזית שנבחר ציון תקן 1.3. האם הוא גדול?
+<p>${m('x = 1.3 · 10 + 43 = 56')} ⟸ ${m('56 > 53')}, הזית גדול.</p></div>
+<div class="tip">ציון תקן 0 = בדיוק הממוצע. ציון תקן 1 = בדיוק סטיית תקן אחת מעל.</div>`,
+ex:[{lvl:'תרגול',q:`<p>גובה חיילים מתפלג נורמלית, ממוצע 182 ס״מ וסטיית תקן 5. חייל נמוך מ-172 נחשב נמוך, בין 172 ל-192 בינוני, ומעל 192 גבוה.</p><ol><li>מה הגובה של חייל שציון התקן שלו ${m('−1.2')}?</li><li>לאיזו קבוצה הוא שייך?</li></ol>`,f:[{l:'1. גובה',a:176},{l:'2.',mc:['נמוך','בינוני','גבוה'],a:1}],h:'x = z·σ + μ',s:`<p>${m('x = −1.2 · 5 + 182 = 176')}. בין 172 ל-192: בינוני.</p>`},
+{lvl:'מתקדם',q:'<p>טמפרטורת מנת מרק מתפלגת נורמלית עם ממוצע 55 מעלות. 7% מהמנות מוגשות בטמפרטורה נמוכה מ-46.</p><ol><li>מה סטיית התקן?</li><li>לאחת המנות ציון תקן 1.3. מה הטמפרטורה שלה?</li></ol>',f:[{l:'1. σ',a:6},{l:'2. טמפרטורה',a:62.8}],h:'7% מהקצה ⟸ 1.5 סטיות תקן.',s:`<p>1. ${m('55 − 46 = 9 = 1.5σ ⟸ σ = 6')}. 2. ${m('1.3·6 + 55 = 62.8')}</p>`},g('nZ'),g('nZ')]},
+{t:'האחוזים העליונים והתחתונים',b:`<p>שאלה נפוצה: ״רק 2% הטובים ביותר יקבלו פרס. מאיזה ציון מקבלים פרס?״ כאן נתון אחוז ומחפשים <b>ערך</b>.</p>
+<ol class="steps"><li>סופרים מהקצה המתאים (״הגבוהים״ ⟸ מימין) עד שמגיעים לאחוז.</li><li>הערך בשנתה שעצרנו בה הוא התשובה.</li></ol>
+<div class="box"><b>דוגמה</b>ממוצע 76, סטיית תקן 8. 2% העליונים: ${m('0.5 + 1.5 = 2%')} ⟸ שנתה של 2 סטיות תקן מעל: ${m('76 + 16 = 92')}. ומי שקיבלה 95? ${m('95 > 92')}, מקבלת.</div>
+<p>ואפשר גם בציון תקן: 2% העליונים ⟸ ${m('z = 2')}.</p>`,
+ex:[g('nTop'),g('nTop'),{lvl:'מתקדם',q:'<p>ציוני כניסה לאוניברסיטה: ממוצע 490, סטיית תקן 80. רק 0.5% הגבוהים ביותר מתקבלים לרפואה.</p><ol><li>מהו הציון הנמוך ביותר שמאפשר קבלה לרפואה?</li><li>מהו ציון התקן שלו?</li></ol>',f:[{l:'1. ציון',a:690},{l:'2. z',a:2.5}],h:'0.5% מהקצה = 2.5 סטיות תקן.',s:`<p>${m('490 + 2.5·80 = 690')}, ${m('z = 2.5')}</p>`}]},
+{t:'שאלות ברמת בגרות',b:`<p>שאלת בגרות בהתפלגות נורמלית כמעט תמיד הולכת כך:</p><ol class="steps"><li><b>מוצאים את החסר</b> (סטיית תקן או ממוצע) מתוך אחוז נתון.</li><li><b>ממלאים את הגרף כולו.</b> זה הבסיס לכל השאר.</li><li>אחוז או הסתברות לתחום.</li><li>מעבר למספר פריטים (וגם אריזות).</li><li>ציון תקן: ״האם...? נמקו״.</li></ol><div class="tip">בסעיף ״נמקו״ כותבים משפט שלם: ״הגובה שלו 176, שזה בין 172 ל-192, ולכן הוא בינוני.״</div>`,
+ex:[
+{lvl:'בגרות',q:'<p>משקל הביצים בלול מתפלג נורמלית, עם ממוצע 58 גרם. 31% מהביצים שוקלות פחות מ-53 גרם.</p><ol><li>מצאו את סטיית התקן.</li></ol><p>ביצים קלות מ-53 גרם הן קטנות, בין 53 ל-63 בינוניות, ושאר הביצים גדולות.</p><ol start="2"><li>מה אחוז הביצים הבינוניות?</li><li>ביום מסוים היו 1,824 ביצים בינוניות. כמה ביצים היו בסך הכול?</li><li>הביצים הגדולות נארזות בתבניות של 12. כמה תבניות?</li><li>לביצה אחת ציון תקן 0.2. מה סוג הביצה?</li></ol>',f:[{l:'1. σ',a:10},{l:'2. %',a:38},{l:'3. ביצים',a:4800},{l:'4. תבניות',a:124},{l:'5.',mc:['קטנה','בינונית','גדולה'],a:1}],h:'31% מהקצה = חצי סטיית תקן.',s:`<p>1. ${m('58 − 53 = 5 = ½σ ⟸ σ = 10')}.</p>${bell({lab:labs(58,10),sh:[5,7]})}<p>2. ${m('19 + 19 = 38%')}. 3. ${m('1824 ÷ 0.38 = 4800')}. 4. גדולות 31%: ${m('4800·0.31 = 1488')}, ${m('1488 ÷ 12 = 124')}. 5. ${m('0.2·10 + 58 = 60')}: בינונית.</p>`},
+{lvl:'בגרות',q:'<p>זמן ההמתנה לבדיקה מתפלג נורמלית עם ממוצע 40 דקות. 16% מהנבדקים ממתינים פחות מ-28 דקות.</p><ol><li>מצאו את סטיית התקן.</li><li>מה אחוז הנבדקים הממתינים בין 28 ל-46 דקות?</li><li>מהו זמן ההמתנה שרק 7% ממתינים יותר ממנו?</li><li>ביום מסוים הגיעו 1,200 נבדקים. כמה מהם המתינו בין 28 ל-46 דקות?</li><li>לנבדק אחד ציון תקן 1.25. כמה זמן המתין?</li></ol>',f:[{l:'1. σ',a:12},{l:'2. %',a:53},{l:'3. דקות',a:58},{l:'4. נבדקים',a:636},{l:'5. דקות',a:55}],h:'16% מהקצה השמאלי = סטיית תקן אחת מתחת לממוצע.',s:`<p>1. ${m('40 − 28 = 12')}.</p>${bell({lab:labs(40,12),sh:[4,7]})}<p>2. ${m('15 + 19 + 19 = 53%')}. 3. ${m('40 + 1.5·12 = 58')}. 4. ${m('1200·0.53 = 636')}. 5. ${m('1.25·12 + 40 = 55')}.</p>`},
+{lvl:'בגרות',q:'<p>ציוני מבחן הקבלה לאוניברסיטה מתפלגים נורמלית, סטיית תקן 80. 84% מהנבחנים קיבלו יותר מ-410.</p><ol><li>מצאו את הממוצע.</li><li>מתקבלים מ-450 ומעלה. מה אחוז הנבחנים שיכולים להתקבל?</li><li>נבחנו 40,000. כמה יכולים להתקבל?</li><li>ציון התקן של רוני הוא 0. האם הוא יכול להתקבל?</li></ol>',f:[{l:'1. ממוצע',a:490},{l:'2. %',a:69},{l:'3. נבחנים',a:27600},{l:'4.',mc:['כן','לא'],a:0}],h:'84% מעל ⟸ 16% מתחת ⟸ סטיית תקן אחת מתחת.',s:`<p>1. ${m('410 + 80 = 490')}. 2. 450 חצי סטיית תקן מתחת: ${m('19 + 50 = 69%')}. 3. ${m('40000·0.69 = 27600')}. 4. ציון תקן 0 = 490, יותר מ-450, יכול להתקבל.</p>`},
+{lvl:'בגרות',q:'<p>משקל תינוקות בלידה מתפלג נורמלית, ממוצע 3,500 גרם. 0.5% נולדים במשקל נמוך מ-2,000.</p><ol><li>מצאו את סטיית התקן.</li><li>נולדו 400 תינוקות. כמה מהם שקלו בין 2,600 ל-4,100 גרם?</li><li>2% הכבדים ביותר זקוקים למעקב. מאיזה משקל?</li></ol>',f:[{l:'1. σ',a:600},{l:'2. תינוקות',a:308},{l:'3. גרם',a:4700}],h:'0.5% = 2.5 סטיות תקן.',s:`<p>1. ${m('(3500 − 2000)/2.5 = 600')}.</p>${bell({lab:labs(3500,600),sh:[3,8]})}<p>2. ${m('9 + 15 + 19 + 19 + 15 = 77%')}, ${m('400·0.77 = 308')}. 3. ${m('3500 + 2·600 = 4700')}.</p>`},
+{lvl:'בגרות',q:'<p>גובה תלמידי בית ספר מתפלג נורמלית. 16% נמוכים מ-162 ס״מ, וסטיית התקן 6.</p><ol><li>מה הממוצע?</li><li>מה אחוז התלמידים שגובהם בין 162 ל-180?</li><li>בבית הספר 1,200 תלמידים. לנבחרת נרשמים רק תלמידים מעל 177. כמה יכולים להירשם?</li><li>מה ציון התקן של תלמיד שגובהו 168?</li></ol>',f:[{l:'1. ממוצע',a:168},{l:'2. %',a:82},{l:'3. תלמידים',a:84},{l:'4. z',a:0}],h:'16% מתחת ⟸ סטיית תקן אחת מתחת.',s:`<p>1. ${m('162 + 6 = 168')}. 2. ${m('15 + 19 + 19 + 15 + 9 + 5 = 82%')}. 3. 177 = 1.5σ מעל: 7%, ${m('1200·0.07 = 84')}. 4. ${m('z = 0')}.</p>`}]}
+]};
+
+T.quad={name:'מודל ריבועי',color:'var(--c3)',desc:'הפונקציה הריבועית והפרבולה: הצבה, חיתוך עם הצירים, קודקוד, תחומי עלייה וירידה, ובעיות ״מהחיים״: זריקת כדור, רווח של עסק, שטח של גינה.',L:[
+{t:'הפונקציה הריבועית',b:`<p>פונקציה ריבועית נראית כך: ${m('y = ax² + bx + c')}, כאשר ${m('a ≠ 0')}. הגרף שלה הוא <b>פרבולה</b>.</p>
+<table class="t"><tr><th>${m('a > 0')}</th><th>${m('a < 0')}</th></tr><tr><td>פרבולה ״מחייכת״ ∪</td><td>פרבולה ״עצובה״ ∩</td></tr><tr><td>לקודקוד יש <b>מינימום</b></td><td>לקודקוד יש <b>מקסימום</b></td></tr></table>
+<div class="box"><b>זיהוי המקדמים</b>ב-${m('y = −2x² + 5')}: ${m('a = −2, b = 0, c = 5')} (אין איבר עם x, לכן b = 0).</div>
+<h4>הצבה</h4><p>כדי למצוא את y עבור x מסוים, מציבים <b>עם סוגריים</b>: עבור ${m('y = x² − 3x + 2')} ו-${m('x = −2')}: ${m('(−2)² − 3·(−2) + 2 = 4 + 6 + 2 = 12')}.</p>
+<div class="warn">${m('(−2)² = 4')}, אבל ${m('−2² = −4')} במחשבון. תמיד סוגריים!</div>
+<p>שחקו עם המקדמים:</p><div class="wid" data-w="parab"></div>`,
+ex:[{lvl:'בסיס',q:`<p>בפונקציה ${m('y = −2x² + 5')}, מה ערכי המקדמים?</p>`,f:[{l:'a =',a:-2},{l:'b =',a:0},{l:'c =',a:5}],h:'אין איבר עם x בחזקה 1.',s:`<p>${m('a = −2, b = 0, c = 5')}</p>`},
+{lvl:'בסיס',q:`<p>הפרבולה ${m('y = −x² + 4x + 1')} היא:</p>`,f:[{l:'',mc:['מחייכת, עם מינימום','עצובה, עם מקסימום'],a:1}],h:'הסימן של a.',s:'<p>a = −1 שלילי ⟸ עצובה, מקסימום.</p>'},g('qVal'),g('qVal')]},
+{t:'חיתוך עם הצירים',b:`<div class="key"><b>ציר y:</b> ${m('x = 0')} ⟸ ${m('y = c')}<br><b>ציר x:</b> ${m('y = 0')} ⟸ נוסחת השורשים: ${m('x = (−b ± √(b² − 4ac)) / (2a)')}</div>
+<div class="box"><b>דוגמה פתורה</b>${m('y = x² − 6x + 5')}
+<p><b>ציר y:</b> ${pt(0,5)}.</p><p><b>ציר x:</b> ${m('a = 1, b = −6, c = 5')}. ${m('b² − 4ac = 36 − 20 = 16')}, ${m('√16 = 4')}.</p><p>${m('x = (6 ± 4)/2')} ⟸ ${m('x₁ = 5, x₂ = 1')}. הנקודות ${pt(1,0)} ו-${pt(5,0)}.</p>
+<div class="fig">${plane({x:[-2,8],y:[-5,8],fn:[{f:x=>x*x-6*x+5}],pts:[[1,0,'',0,0],[5,0,'',0,0],[0,5,'',0,0]]})}</div></div>
+<h4>כמה שורשים יש?</h4><table class="t"><tr><th>${m('b² − 4ac')}</th><th>חיתוכים עם ציר x</th></tr><tr><td>חיובי</td><td>2</td></tr><tr><td>0</td><td>1 (הקודקוד על הציר)</td></tr><tr><td>שלילי</td><td>אין</td></tr></table>
+<div class="tip">כשאין b (למשל ${m('y = 2x² − 8')}), אפשר בלי הנוסחה: ${m('2x² = 8 ⟸ x² = 4 ⟸ x = ±2')}.</div>`,
+ex:[{lvl:'בסיס',q:`<p>מצאו את החיתוכים של ${m('y = 2x² − 8')} עם ציר x.</p>`,f:[{l:'שורש שלילי',a:-2},{l:'שורש חיובי',a:2}],h:'לא חייבים נוסחה: מעבירים אגף ומוציאים שורש.',s:`<p>${m('2x² = 8 ⟸ x² = 4 ⟸ x = ±2')}</p>`},
+{lvl:'תרגול',q:`<p>כמה נקודות חיתוך עם ציר x יש לפרבולה ${m('y = x² + 2x + 5')}?</p>`,f:[{l:'',mc:['0','1','2'],a:0}],h:'חשבו את b² − 4ac.',s:`<p>${m('4 − 20 = −16 < 0')}: אין שורש, אין חיתוך.</p>`},g('qRoots'),g('qRoots')]},
+{t:'הקודקוד',b:`<p>הקודקוד הוא נקודת הקיצון של הפרבולה: הנקודה הנמוכה ביותר (מינימום) או הגבוהה ביותר (מקסימום).</p>
+<div class="key">${m('x_קודקוד = −b / (2a)')}<br>ואת y מוצאים בהצבה של ה-x בפונקציה.</div>
+<div class="box"><b>דוגמה פתורה</b>${m('y = −x² + 4x + 12')}
+<ol class="steps"><li>${m('x = −4/(2·(−1)) = 2')}</li><li>${m('y = −(2)² + 4·2 + 12 = −4 + 8 + 12 = 16')}</li><li>${m('a = −1 < 0')} ⟸ הקודקוד ${pt(2,16)} הוא <b>מקסימום</b>.</li></ol>
+<div class="fig">${plane({x:[-4,8],y:[-4,18],fn:[{f:x=>-x*x+4*x+12}],pts:[[2,16,'(2,16)',30,4]],lines:[{x:2,c:'var(--mut)',d:1}]})}</div></div>
+<div class="tip">ציר הסימטריה של הפרבולה הוא הישר האנכי שעובר בקודקוד. הקודקוד תמיד באמצע בין שני השורשים: ${m('x = (x₁ + x₂)/2')}.</div>`,
+ex:[{lvl:'תרגול',q:`<p>מצאו את קודקוד הפרבולה ${m('y = x² − 6x + 5')} ואת סוגו.</p>`,f:[{l:'x',a:3},{l:'y',a:-4},{l:'סוג',mc:['מינימום','מקסימום'],a:0}],h:'x = −b/(2a) = 6/2',s:`<p>${m('x = 3, y = 9 − 18 + 5 = −4')}; ${m('a > 0')} ⟸ מינימום.</p>`},g('qVertex'),g('qVertex')]},
+{t:'עלייה, ירידה, חיוביות ושליליות',b:`<p>בעזרת השורשים והקודקוד מתארים את הגרף. הכי בטוח: <b>לשרטט סקיצה</b>.</p>
+<table class="t"><tr><th></th><th>${m('a > 0')} (מחייכת)</th><th>${m('a < 0')} (עצובה)</th></tr><tr><td>עולה</td><td>מימין לקודקוד</td><td>משמאל לקודקוד</td></tr><tr><td>יורדת</td><td>משמאל לקודקוד</td><td>מימין לקודקוד</td></tr><tr><td>חיובית (מעל ציר x)</td><td>מחוץ לשורשים</td><td>בין השורשים</td></tr><tr><td>שלילית (מתחת לציר x)</td><td>בין השורשים</td><td>מחוץ לשורשים</td></tr></table>
+<div class="box"><b>דוגמה</b>${m('y = x² − 6x + 5')}: שורשים 1 ו-5, קודקוד ב-${m('x = 3')}, מחייכת.<br>יורדת ב-${m('x < 3')}, עולה ב-${m('x > 3')}. שלילית ב-${m('1 < x < 5')}, חיובית ב-${m('x < 1')} או ${m('x > 5')}.</div>`,
+ex:[g('qDomain'),g('qDomain'),g('qDomain')]},
+{t:'בעיות מודל: מהחיים לפונקציה',b:`<p>בבגרות הפונקציה מתארת מצב אמיתי. הסוד: <b>לתרגם את השאלה</b> לפעולה מתמטית.</p>
+<table class="t"><tr><th>בשאלה כתוב</th><th>מה עושים</th></tr><tr><td>״גובה התחלתי״, ״ברגע הזריקה״</td><td>מציבים ${m('t = 0')}</td></tr><tr><td>״הגובה המרבי״, ״הרווח המרבי״</td><td>y של הקודקוד</td></tr><tr><td>״מתי הגיע לגובה המרבי״, ״באיזה מחיר הרווח מרבי״</td><td>x (או t) של הקודקוד</td></tr><tr><td>״מתי פגע בקרקע״</td><td>${m('h = 0')}, השורש החיובי</td></tr><tr><td>״מתי היה בגובה 40״</td><td>${m('h(t) = 40')}, מעבירים אגף ופותרים</td></tr><tr><td>״אין רווח ואין הפסד״</td><td>${m('P = 0')}</td></tr></table>
+<div class="box"><b>דוגמה פתורה</b>גובה כדור: ${m('h(t) = −5t² + 30t + 35')}.
+<ol class="steps"><li>גובה התחלתי: ${m('h(0) = 35')} מ׳.</li><li>זמן לגובה מרבי: ${m('t = −30/(2·(−5)) = 3')} שניות. גובה מרבי: ${m('h(3) = −45 + 90 + 35 = 80')} מ׳.</li><li>פגיעה בקרקע: ${m('−5t² + 30t + 35 = 0')} ⟸ מחלקים ב-${m('−5')}: ${m('t² − 6t − 7 = 0')} ⟸ ${m('t = 7')} או ${m('t = −1')}. זמן שלילי פוסלים: 7 שניות.</li><li>מתי בגובה 75? ${m('−5t² + 30t + 35 = 75')} ⟸ ${m('t² − 6t + 8 = 0')} ⟸ ${m('t = 2')} וגם ${m('t = 4')} (בעלייה ובירידה).</li></ol>
+<div class="fig">${plane({x:[-1,8],y:[-6,86],fn:[{f:t=>-5*t*t+30*t+35}],pts:[[0,35,'',0,0],[3,80,'(3,80)',30,4],[7,0,'',0,0]]})}</div></div>
+<div class="warn">תמיד לבדוק שהתשובה הגיונית: זמן ואורך לא שליליים, ובשאלה על מחיר המחיר חיובי.</div>`,
+ex:[{lvl:'מתקדם',q:`<p>לגדר גינה מלבנית צמודה לקיר יש 60 מטר גדר (לשלוש צלעות). אם רוחב הגינה x, השטח הוא ${m('S(x) = x(60 − 2x) = −2x² + 60x')}.</p><ol><li>מה הרוחב שנותן שטח מרבי?</li><li>מה השטח המרבי?</li><li>באיזה רוחב (הקטן מבין השניים) השטח 400 מ״ר?</li></ol>`,f:[{l:'1. רוחב',a:15},{l:'2. שטח',a:450},{l:'3. רוחב',a:10}],h:'קודקוד; ובסעיף 3 משוואה S = 400.',s:`<p>1. ${m('x = −60/(−4) = 15')}. 2. ${m('S = 15·30 = 450')}. 3. ${m('−2x² + 60x = 400 ⟸ x² − 30x + 200 = 0 ⟸ x = 10, 20')}.</p>`},g('qBall'),g('qBall')]},
+{t:'שאלות ברמת בגרות',b:`<p>טיפים לשאלת מודל ריבועי:</p><ol class="steps"><li>כותבים בראש הדף ${m('a, b, c')} של הפונקציה.</li><li>מחשבים את הקודקוד גם אם לא נשאלתם ישירות. הוא עוזר לסקיצה.</li><li>בכל משוואה ריבועית: מעבירים הכול לאגף אחד (${m('= 0')}) ורק אז נוסחת השורשים.</li><li>בסוף כל סעיף: משפט תשובה עם יחידות.</li></ol>`,
+ex:[
+{lvl:'בגרות',q:`<p>גובה קשת של גשר (במטרים) מתואר ע״י ${m('y = −0.02x² + 2x')}, כאשר x הוא המרחק האופקי מתחילת הקשת.</p><ol><li>מה רוחב הקשת (המרחק בין שתי נקודות החיתוך עם הקרקע)?</li><li>מהו הגובה המרבי של הקשת?</li><li>מה הגובה במרחק 10 מטר מתחילת הקשת?</li><li>מה אורך הקטע של הקשת שבו הגובה מעל 32 מטר?</li></ol>`,f:[{l:'1. רוחב',a:100},{l:'2. גובה',a:50},{l:'3. גובה',a:18},{l:'4. רוחב',a:60}],h:'ב-4: פותרים y = 32 ומחסירים בין הפתרונות.',s:`<p>1. ${m('x(−0.02x + 2) = 0 ⟸ x = 0, 100')}. 2. ${m('x = −2/(−0.04) = 50')}, ${m('y = −50 + 100 = 50')}. 3. ${m('−2 + 20 = 18')}. 4. ${m('−0.02x² + 2x = 32 ⟸ x² − 100x + 1600 = 0 ⟸ x = 20, 80')}, רוחב ${m('80 − 20 = 60')}.</p>`},
+{lvl:'בגרות',q:`<p>כדור נזרק כלפי מעלה, וגובהו ${quadStr(-5,20,25,'t','h(t)')} (מטרים, t בשניות).</p><ol><li>מה גובה הזריקה?</li><li>מתי הגיע לגובה המרבי, ומהו?</li><li>מתי פגע בקרקע?</li><li>כמה זמן היה הכדור גבוה מ-40 מטר?</li></ol>`,f:[{l:'1. גובה',a:25},{l:'2. זמן',a:2},{l:'2. גובה מרבי',a:45},{l:'3. זמן',a:5},{l:'4. משך (שניות)',a:2}],h:'בסעיף 4: h = 40 נותן שני זמנים. ההפרש ביניהם הוא המשך.',s:`<p>1. 25. 2. ${m('t = 2, h = −20 + 40 + 25 = 45')}. 3. ${m('t² − 4t − 5 = 0 ⟸ t = 5')}. 4. ${m('−5t² + 20t − 15 = 0 ⟸ t² − 4t + 3 = 0 ⟸ t = 1, 3')}, כלומר 2 שניות.</p>`},
+{lvl:'בגרות',q:`<p>רווח חודשי של עסק (באלפי ₪) לפי מחיר מוצר x (בשקלים): ${quadStr(-1,40,-300,'x','P(x)')}.</p><ol><li>באילו שני מחירים אין רווח ואין הפסד? (קטן, גדול)</li><li>באיזה מחיר הרווח מרבי, ומה הרווח המרבי?</li><li>מה הרווח במחיר 12 ₪?</li></ol>`,f:[{l:'1. מחיר קטן',a:10},{l:'1. מחיר גדול',a:30},{l:'2. מחיר',a:20},{l:'2. רווח',a:100},{l:'3. רווח',a:36}],h:'אין רווח ואין הפסד: P = 0.',s:`<p>1. ${m('x² − 40x + 300 = 0 ⟸ x = 10, 30')}. 2. ${m('x = 20, P = −400 + 800 − 300 = 100')}. 3. ${m('−144 + 480 − 300 = 36')} אלף ₪.</p>`},
+{lvl:'בגרות',q:`<p>נתונים הפרבולה ${m('y = x² − 6x + 5')} והישר ${m('y = x − 1')}.</p><div class="fig">${plane({x:[-2,8],y:[-5,8],fn:[{f:x=>x*x-6*x+5}],lines:[{m:1,b:-1,c:'var(--c1)'}],pts:[[1,0,'',0,0],[6,5,'',0,0]]})}</div><ol><li>מצאו את קודקוד הפרבולה.</li><li>מצאו את נקודות החיתוך של הפרבולה והישר (x קטן ואז x גדול).</li><li>מהו תחום השליליות של הפרבולה?</li></ol>`,f:[{l:'1. x',a:3},{l:'1. y',a:-4},{l:'2. x קטן',a:1},{l:'2. x גדול',a:6},{l:'2. y של הגדול',a:5},{l:'3.',mc:[m('1 < x < 5'),m('x < 1')+' או '+m('x > 5'),m('x < 3')],a:0}],h:'חיתוך פרבולה וישר: משווים, מעבירים הכול לאגף אחד.',s:`<p>1. ${pt(3,-4)}. 2. ${m('x² − 6x + 5 = x − 1 ⟸ x² − 7x + 6 = 0 ⟸ x = 1, 6')}; הנקודות ${pt(1,0)}, ${pt(6,5)}. 3. מחייכת עם שורשים 1 ו-5: ${m('1 < x < 5')}.</p>`}]}
+]};
+
+const B1=[[1,1,0],[2,0,1],[3,2,1]],B2=[[1,2,0,2],[2,3,1,1]];
+T.spatial={name:'ראייה מרחבית',color:'var(--c4)',desc:'מבנים מקוביות: ספירה, שרטוט מספרים, מבטים מלפנים, מימין, משמאל ומלמעלה, נפח ומקצוע, חלונות, הוספת קוביות והשלמה לקובייה. בכל מבנה אפשר ללחוץ ״סובבו״ ולראות אותו מכל הצדדים.',L:[
+{t:'מבנה ושרטוט מספרים',b:`<p>בשאלה מקבלים מבנה תלת־ממדי של קוביות זהות, וחץ שמסמן את כיוון ההסתכלות <b>מלפנים</b>. מניחים שכל קובייה עומדת על הרצפה או על קובייה אחרת.</p>
+<p><b>שרטוט מספרים</b> = המבנה כפי שרואים אותו <b>מלמעלה</b>, ובכל משבצת כותבים כמה קוביות יש במגדל. השורה הקרובה לחץ (החזית) היא השורה <b>התחתונה</b> בשרטוט.</p>
+<div class="views">${isoFig(B1)}${mini(numG(B1),'שרטוט מספרים',true)}</div>
+<p>מספר הקוביות במבנה = סכום כל המספרים: ${m('3 + 2 + 1 + 2 + 1 + 1 + 1 = 11')}.</p>
+<div class="tip">קשה לראות? לחצו ״סובבו״. כך רואים מגדלים שמוסתרים מאחור. בבחינה עצמה דמיינו את המבנה מהצד, ושימו לב לקוביות שעומדות על קוביות אחרות.</div>
+<p>חקרו מבנים אקראיים: לכל מבנה מוצגים שרטוט המספרים וכל המבטים.</p><div class="wid" data-w="cubes"></div>`,
+ex:[g('sCount','בסיס'),g('sCount','בסיס'),g('sNums'),g('sNums')]},
+{t:'מבטים: מלפנים, מימין, משמאל, מלמעלה',b:`<p><b>מבט</b> הוא ״צילום״ של המבנה מכיוון מסוים: משבצת צבועה אם רואים בה לפחות קובייה אחת. לא רואים עומק.</p>
+<h4>איך מציירים כל מבט, משרטוט המספרים</h4>
+<table class="t"><tr><th>מבט</th><th>מה עושים</th></tr><tr><td>מלפנים</td><td>בכל <b>עמודה</b> של שרטוט המספרים לוקחים את המספר הגדול. משמאל לימין, כמו בשרטוט.</td></tr><tr><td>מימין</td><td>בכל <b>שורה</b> לוקחים את המספר הגדול. משמאל לימין: מהשורה הקדמית אל האחורית.</td></tr><tr><td>משמאל</td><td>בכל שורה לוקחים את הגדול. משמאל לימין: מהשורה האחורית אל הקדמית (תמונת מראה של מימין).</td></tr><tr><td>מלמעלה</td><td>צובעים כל משבצת שאינה 0. אין גבהים.</td></tr></table>
+<div class="box"><b>דוגמה</b><div class="views">${mini(numG(B1),'שרטוט מספרים',true)}${mini(colG(fView(B1)),'מלפנים')}${mini(colG(rView(B1)),'מימין')}${mini(colG(lView(B1)),'משמאל')}${mini(topG(B1),'מלמעלה')}</div>
+<p>מלפנים: בעמודות ${m('max(3,2,1) = 3')}, ${m('max(2,0,1) = 2')}, ${m('max(1,1,0) = 1')}.</p></div>
+<div class="warn">מבט מימין ומבט משמאל הם תמונת מראה זה של זה, לא אותו שרטוט.</div>`,
+ex:[g('sView','בסיס'),g('sView'),g('sView'),g('sWhich'),g('sWhich')]},
+{t:'נפח ומקצוע',b:`<div class="key">נפח קובייה: ${m('V = a³')} (a = אורך המקצוע)<br>נפח מבנה = מספר הקוביות × ${m('a³')}</div>
+<div class="box"><b>דוגמה 1</b>מבנה של 15 קוביות, מקצוע 3 ס״מ: ${m('3³ = 27')}, ${m('15 · 27 = 405')} סמ״ק.</div>
+<div class="box"><b>דוגמה 2: מקצוע מנפח</b>מבנה של 15 קוביות, נפחו 120 סמ״ק.<ol class="steps"><li>נפח קובייה אחת: ${m('120 ÷ 15 = 8')}</li><li>מקצוע: ${m('∛8 = 2')} ס״מ</li></ol></div>
+<div class="tip">השוואה בין מבנים: ״בכמה גדול נפח מבנה ב׳ ממבנה א׳?״ ⟸ הפרש הקוביות × נפח קובייה.</div>`,
+ex:[g('sVol','בסיס'),g('sVol'),g('sEdge'),g('sEdge')]},
+{t:'חלונות',b:`<p>לפעמים המבנה הוא דגם לבניין: כל קובייה היא דירה. ״בכל קיר חיצוני ימני יש חלון״ ⟸ סופרים את <b>פאות הקוביות</b> שפונות ימינה ואין לידן קובייה.</p>
+<ol class="steps"><li>עוברים על שרטוט המספרים, שורה אחרי שורה.</li><li>לכל מגדל: כמה מהקוביות שלו <b>גבוהות</b> מהמגדל שמימינו (אם אין מגדל מימין, כל הקוביות).</li><li>מחברים הכול. אם יש 2 חלונות בכל קיר, כופלים ב-2.</li></ol>
+<div class="box"><b>דוגמה</b>במבנה מהשלב הראשון:<div class="views">${isoFig(B1)}${mini(numG(B1),'שרטוט מספרים',true)}</div><p>שורה אחורית ${m('3,2,1')}: ${m('(3−2) + (2−1) + 1 = 3')}. שורה אמצעית ${m('2,0,1')}: ${m('2 + 0 + 1 = 3')}. שורה קדמית ${m('1,1,0')}: ${m('0 + 1 + 0 = 1')}. סך הכול 7 חלונות.</p></div>`,
+ex:[g('sWin'),g('sWin'),g('sWin')]},
+{t:'הוספת קוביות והשלמה לקובייה',b:`<h4>הוספה בלי לשנות מבטים</h4><ul><li><b>מלמעלה לא ישתנה</b> ⟸ לא מוסיפים קובייה במשבצת ריקה (0). מוסיפים רק על מגדלים קיימים.</li><li><b>מלפנים לא ישתנה</b> ⟸ אף מגדל לא עובר את הגובה המרבי בעמודה שלו.</li><li><b>מימין/משמאל לא ישתנה</b> ⟸ אף מגדל לא עובר את הגובה המרבי בשורה שלו.</li></ul>
+<div class="box"><b>דוגמה</b>מלפנים + מלמעלה. במבנה הראשון הגבהים המרביים לפי עמודות ${m('3, 2, 1')}:<div class="views">${mini(numG(B1),'לפני',true)}${mini(numG(B1.map(r=>r.map((v,c)=>v?fView(B1)[c]:0))),'אחרי',true)}</div><p>${m('15 − 11 = 4')} קוביות.</p></div>
+<h4>השלמה לקובייה גדולה</h4><p>הממד הגדול ביותר של המבנה (אורך, רוחב או גובה) הוא n. צריך ${m('n³')} קוביות, ולכן מוסיפים ${m('n³ −')} (מספר הקוביות).</p><div class="box"><b>דוגמה</b>11 קוביות, מבנה ${m('3×3')} וגובה 3: ${m('27 − 11 = 16')}.</div>`,
+ex:[g('sAdd'),g('sAdd'),g('sCube'),g('sCube')]},
+{t:'שאלות ברמת בגרות',b:`<p>בשאלת ראייה מרחבית בבגרות כמעט תמיד צריך שרטוט מספרים. לכן <b>הדבר הראשון</b>: לבנות את שרטוט המספרים, גם אם לא ביקשו. ממנו מוציאים את כל השאר.</p>`,
+ex:[
+{lvl:'בגרות',q:`<p>לפניכם מבנה מקוביות זהות.</p>${isoFig(B1)}<ol><li>מלאו את שרטוט המספרים.</li><li>כמה קוביות במבנה?</li><li>צבעו את המבט מימין.</li><li>אורך המקצוע 2 ס״מ. מה נפח המבנה?</li><li>מה המספר המרבי של קוביות שאפשר להוסיף בלי לשנות את המבט מלפנים ואת המבט מלמעלה?</li><li>כמה קוביות צריך כדי להשלים לקובייה?</li></ol>`,f:[{l:'1. שרטוט מספרים',ng:numG(B1)},{l:'2. קוביות',a:11},gridF('3. מבט מימין',colG(rView(B1))),{l:'4. נפח',a:88},{l:'5. קוביות',a:4},{l:'6. קוביות',a:16}],h:'התחילו משרטוט המספרים. הכול נובע ממנו.',s:`<div class="views">${mini(numG(B1),'1',true)}${mini(colG(rView(B1)),'3. מימין')}</div><p>2. 11. 4. ${m('11·8 = 88')}. 5. ${m('4')}. 6. ${m('27 − 11 = 16')}.</p>`},
+{lvl:'בגרות',q:`<p>לפניכם מבנה מקוביות זהות.</p>${isoFig(B2)}<ol><li>מלאו את שרטוט המספרים.</li><li>צבעו את המבט מלפנים.</li><li>צבעו את המבט משמאל.</li><li>נפח המבנה 96 סמ״ק. מה אורך המקצוע?</li><li>כמה קוביות צריך להוסיף כדי לקבל קובייה גדולה?</li></ol>`,f:[{l:'1. שרטוט מספרים',ng:numG(B2)},gridF('2. מלפנים',colG(fView(B2))),gridF('3. משמאל',colG(lView(B2))),{l:'4. מקצוע',a:2},{l:'5. קוביות',a:52}],h:'יש 12 קוביות. הממד הגדול הוא האורך: 4.',s:`<div class="views">${mini(numG(B2),'1',true)}${mini(colG(fView(B2)),'2. מלפנים')}${mini(colG(lView(B2)),'3. משמאל')}</div><p>4. ${m('96 ÷ 12 = 8, ∛8 = 2')}. 5. ${m('4³ − 12 = 52')}.</p>`},
+{lvl:'בגרות',q:`<p>המבנה הוא דגם לבניין, כל קובייה דירה. בכל קיר חיצוני ימני של דירה יש 2 חלונות.</p>${isoFig(B1)}<ol><li>כמה חלונות פונים ימינה?</li><li>איזה מבט מוצג כאן?</li></ol>${mini(colG(rView(B1)),'השרטוט')}`,f:[{l:'1. חלונות',a:14},{l:'2.',mc:['מלפנים','מימין','משמאל','מלמעלה'],a:1}],h:'7 קירות ימניים חשופים.',s:`<p>1. ${m('7 · 2 = 14')}. 2. שלוש עמודות בגבהים ${m('1,2,3')} משמאל לימין: מהשורה הקדמית לאחורית, כלומר מימין. (מלפנים ומשמאל רואים ${m('3,2,1')}.)</p>`}]}
+]};
+
+/* ============ RENDER ============ */
+function inst(e){if(e.gen){const o=G[e.gen]();o.gen=e.gen;if(e.lvl)o.lvl=e.lvl;return o}return e}
+function fld(f,i){
+ if(f.mc)return `<div class="fld w"><span>${f.l||''}</span><div class="mc" data-i="${i}">${f.mc.map((t,j)=>`<button type="button" data-j="${j}">${t}</button>`).join('')}</div></div>`;
+ if(f.grid){const{r,c}=f.grid;return `<div class="fld w"><span>${f.l}</span><div class="vg${f.floor?' floor':''}" data-i="${i}" style="--c:${c}">${Array.from({length:r*c},(_,k)=>`<button type="button" aria-label="משבצת ${k+1}" data-k="${k}"></button>`).join('')}</div><span class="under">${f.floor?'הקו העבה הוא הרצפה':'השורה התחתונה היא החזית'}</span></div>`}
+ if(f.ng){const c=f.ng[0].length;return `<div class="fld w"><span>${f.l}</span><div class="ng" data-i="${i}" style="--c:${c}">${f.ng.flat().map((_,k)=>`<input inputmode="numeric" aria-label="מספר קוביות" data-k="${k}">`).join('')}</div><span class="under">▲ החזית (שורה תחתונה)</span></div>`}
+ return `<label class="fld"><span>${f.l}</span><input inputmode="decimal" dir="ltr" data-i="${i}" autocomplete="off"></label>`;
+}
+const REG={};
+function card(id,o,n){REG[id]=o;o.n=n;const lv={'בסיס':'b','תרגול':'t','מתקדם':'a','בגרות':'g'}[o.lvl]||'t';
+ return `<div class="ex${o.lvl==='בגרות'?' g':''}${st[id]?' done':''}" data-id="${id}"><div class="exh"><span class="lv lv-${lv}">${o.lvl}</span><span class="exn">תרגיל ${n}</span>${o.gen?'<span class="gn">· מספרים חדשים בכל פעם</span>':''}<span class="tick">נפתר ✓</span></div><div class="q">${o.q}</div><div class="fs">${o.f.map(fld).join('')}</div><div class="bt"><button type="button" class="b1" data-a="chk">בדיקה</button>${o.h?'<button type="button" data-a="hint">רמז</button>':''}<button type="button" data-a="sol">פתרון מלא</button>${o.gen?'<button type="button" data-a="new">תרגיל חדש</button>':''}</div><div class="fb" aria-live="polite"></div>${o.h?`<div class="hn" hidden><b>רמז:</b> ${o.h}</div>`:''}<div class="sl" hidden><b class="h">פתרון</b>${o.s}</div></div>`}
+function prog(k){const t=T[k];let a=0,d=0;t.L.forEach((l,i)=>l.ex.forEach((_,j)=>{a++;if(st[`${k}-${i}-${j}`])d++}));return[d,a]}
+function renderTopic(k){const t=T[k],[d,a]=prog(k);document.documentElement.style.setProperty('--tc',t.color);
+ $('#topic').innerHTML=`<section class="tband"><div class="wrap"><div><h1>${t.name}</h1><p>${t.desc}</p></div><div class="prog">פתרת ${d} מתוך ${a} תרגילים<div class="bar"><b style="width:${a?d/a*100:0}%"></b></div></div></div></section>
+ <nav class="lnav"><div class="wrap scroll">${t.L.map((l,i)=>`<button type="button" data-go="${i}"${l.ex.every((_,j)=>st[`${k}-${i}-${j}`])?' class="done"':''}><b>${i+1}</b>${l.t}</button>`).join('')}</div></nav>
+ <div class="wrap">${t.L.map((l,i)=>`<section class="ls" id="ls-${i}"><div class="lh"><span class="ln">שלב ${i+1}</span><h2>${l.t}</h2></div><div class="th">${l.b}</div><h3 class="et">תרגול</h3><div class="exs">${l.ex.map((e,j)=>card(`${k}-${i}-${j}`,inst(e),j+1)).join('')}</div></section>`).join('')}</div>`;
+ initW($('#topic'));
+}
+function renderHome(){document.documentElement.style.setProperty('--tc','var(--c1)');
+ $('#topicCards').innerHTML=Object.entries(T).map(([k,t])=>{const[d,a]=prog(k);return `<a href="#${k}" style="--k:${t.color}"><h2>${t.name}</h2><p>${t.desc.split('.')[0]}.</p><small>${t.L.length} שלבים · ${d}/${a} תרגילים</small><div class="bar"><b style="width:${a?d/a*100:0}%"></b></div></a>`}).join('');
+ if(!$('#heroArt').innerHTML)$('#heroArt').innerHTML=heroArt();
+}
+function heroArt(){
+ const W=600,H=380;let g='';
+ g+=`<rect x="0" y="0" width="${W}" height="${H}" fill="var(--bg)" stroke="var(--ink)" stroke-width="2" rx="16"/>`;
+ for(let x=20;x<W;x+=20)g+=`<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="var(--grid)"/>`;for(let y=20;y<H;y+=20)g+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="var(--grid)"/>`;
+ g+=`<line x1="40" y1="300" x2="580" y2="300" stroke="var(--ink)" stroke-width="2"/><line x1="80" y1="20" x2="80" y2="360" stroke="var(--ink)" stroke-width="2"/>`;
+ let p='';for(let i=0;i<=80;i++){const z=-3+6*i/80;p+=(i?'L':'M')+(250+z*55).toFixed(1)+' '+(300-170*Math.exp(-z*z/2)).toFixed(1)}
+ g+=`<path d="${p}Z" fill="var(--c2)" fill-opacity=".16"/><path d="${p}" fill="none" stroke="var(--c2)" stroke-width="5"/>`;
+ let q='';for(let i=0;i<=60;i++){const x=-1+i/60*7;q+=(i?'L':'M')+(80+(x+1)*60).toFixed(1)+' '+(300-(-((x-2.5)**2)+9)*26).toFixed(1)}
+ g+=`<path d="${q}" fill="none" stroke="var(--c3)" stroke-width="5"/>`;
+ g+=`<line x1="60" y1="350" x2="440" y2="30" stroke="var(--c1)" stroke-width="5"/>`;
+ g+=`<circle cx="230" cy="207" r="7" fill="var(--ink)"/><circle cx="330" cy="123" r="7" fill="var(--ink)"/>`;
+ return `<svg viewBox="0 0 ${W} ${H}"><defs><clipPath id="hc"><rect x="0" y="0" width="${W}" height="${H}" rx="16"/></clipPath></defs><g clip-path="url(#hc)">${g}<g transform="translate(470 250) scale(.95)">${iso([[1,2],[2,3]]).replace(/<svg[^>]*>|<\/svg>|<g class="ar">.*?<\/g>/g,'')}</g></g></svg>`.replace('<g transform','<g class="isosvg" transform');
+}
+
+/* widgets */
+function initW(root){root.querySelectorAll('.wid').forEach(w=>{const k=w.dataset.w;
+ if(k==='line'){w.innerHTML=`<div class="ctl"><label>שיפוע m: <span class="mv"></span><input type="range" min="-4" max="4" step="0.5" value="1" data-p="m"></label><label>חיתוך עם ציר y, b: <span class="bv"></span><input type="range" min="-6" max="6" step="1" value="2" data-p="b"></label><div class="out"></div></div><div class="pv"></div>`;
+  const draw=()=>{const mm=+w.querySelector('[data-p=m]').value,bb=+w.querySelector('[data-p=b]').value;w.querySelector('.mv').textContent=mm;w.querySelector('.bv').textContent=bb;w.querySelector('.out').innerHTML=lineEq(mm*2,2,bb)+'<br><small>'+(mm>0?'עולה':mm<0?'יורד':'מאוזן')+'</small>';w.querySelector('.pv').innerHTML=plane({x:[-8,8],y:[-8,8],lines:[{m:mm,b:bb}],pts:[[0,bb,'',0,0]]})};w.oninput=draw;draw()}
+ if(k==='parab'){w.innerHTML=`<div class="ctl"><label>a: <span class="av"></span><input type="range" min="-3" max="3" step="0.5" value="1" data-p="a"></label><label>b: <span class="bv"></span><input type="range" min="-8" max="8" step="1" value="-2" data-p="b"></label><label>c: <span class="cv"></span><input type="range" min="-8" max="8" step="1" value="-3" data-p="c"></label><div class="out"></div></div><div class="pv"></div>`;
+  const draw=()=>{let a=+w.querySelector('[data-p=a]').value;if(!a)a=.5;const b=+w.querySelector('[data-p=b]').value,c=+w.querySelector('[data-p=c]').value;w.querySelector('.av').textContent=a;w.querySelector('.bv').textContent=b;w.querySelector('.cv').textContent=c;const xv=-b/(2*a),yv=a*xv*xv+b*xv+c,D=b*b-4*a*c;const rs=D>=0?[(-b-Math.sqrt(D))/(2*a),(-b+Math.sqrt(D))/(2*a)]:[];
+   w.querySelector('.out').innerHTML=`${m(`y = ${a}x² ${b<0?'− '+(-b):'+ '+b}x ${c<0?'− '+(-c):'+ '+c}`)}<br><small>קודקוד ${pt(num(xv.toFixed(2)),num(yv.toFixed(2)))} · ${a>0?'מינימום':'מקסימום'}<br>${rs.length?'שורשים: '+m(rs.map(r=>sg(num(r.toFixed(2)))).join(' , ')):'אין חיתוך עם ציר x'}</small>`;
+   w.querySelector('.pv').innerHTML=plane({x:[-10,10],y:[-10,10],fn:[{f:x=>a*x*x+b*x+c}],pts:[[xv,yv,'',0,0],...rs.map(r=>[r,0,'',0,0]),[0,c,'',0,0]]})};w.oninput=draw;draw()}
+ if(k==='bell'){const opt=s=>Array.from({length:13},(_,i)=>`<option value="${i}"${i===s?' selected':''}>${i===6?'ממוצע':(i<6?'−':'+')+Math.abs(i-6)/2+'σ'}</option>`).join('');
+  w.innerHTML=`<div class="ctl" style="flex-direction:row;flex-wrap:wrap"><label>ממוצע<input type="number" value="80" data-p="mu"></label><label>סטיית תקן<input type="number" value="6" min="0" data-p="sd"></label><label>מ-<select data-p="i">${opt(4)}</select></label><label>עד<select data-p="j">${opt(8)}</select></label></div><div class="out" style="flex-basis:100%"></div><div class="pv" style="flex-basis:100%"></div>`;
+  const draw=()=>{const mu=+w.querySelector('[data-p=mu]').value||0,sd=Math.abs(+w.querySelector('[data-p=sd]').value)||1;let i=+w.querySelector('[data-p=i]').value,j=+w.querySelector('[data-p=j]').value;if(i>j)[i,j]=[j,i];const p=betw(i,j);w.querySelector('.out').innerHTML=`בין ${m(fN(tick(mu,sd,i)))} ל-${m(fN(tick(mu,sd,j)))}: ${p}% · הסתברות ${num(p/100)}`;w.querySelector('.pv').innerHTML=bell({lab:labs(mu,sd),sh:[i,j]})};w.oninput=draw;w.onchange=draw;draw()}
+ if(k==='cubes'){const draw=()=>{const H=randB();w.innerHTML=`${isoFig(H)}<div class="ctl"><div class="views">${mini(numG(H),'שרטוט מספרים',true)}${mini(colG(fView(H)),'מלפנים')}${mini(colG(rView(H)),'מימין')}${mini(colG(lView(H)),'משמאל')}${mini(topG(H),'מלמעלה')}</div><p>${total(H)} קוביות</p><button type="button" class="rb" data-a="newb">מבנה חדש</button></div>`};w.drawB=draw;draw()}
+});}
+
+/* events */
+document.addEventListener('click',e=>{
+ const go=e.target.closest('[data-go]');if(go){document.getElementById('ls-'+go.dataset.go)?.scrollIntoView({block:'start'});return}
+ const mb=e.target.closest('.mc button');if(mb){mb.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===mb));return}
+ const vb=e.target.closest('.vg button');if(vb){vb.classList.toggle('on');return}
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='rot'){const f=b.closest('.iso'),H=JSON.parse(f.dataset.h),k=(+f.dataset.k+1)%4;let Gm=H;for(let i=0;i<k;i++)Gm=rot(Gm);f.dataset.k=k;f.querySelector('.isv').innerHTML=iso(Gm,(3*k)%4);return}
+ if(a==='newb'){b.closest('.wid').drawB();return}
+ const c=b.closest('.ex');if(!c)return;const id=c.dataset.id,o=REG[id];
+ if(a==='hint')c.querySelector('.hn').hidden=!c.querySelector('.hn').hidden;
+ if(a==='sol')c.querySelector('.sl').hidden=!c.querySelector('.sl').hidden;
+ if(a==='new'){const tmp=document.createElement('div');tmp.innerHTML=card(id,inst({gen:o.gen,lvl:o.lvl}),o.n);c.replaceWith(tmp.firstElementChild)}
+ if(a==='chk'){let all=true,miss=0;const mark=(el,ok)=>{el.classList.toggle('good',ok);el.classList.toggle('badx',!ok)};
+  o.f.forEach((f,i)=>{let ok;
+   if(f.mc){const x=c.querySelector(`.mc[data-i="${i}"]`),s=x.querySelector('.on');ok=!!s&&+s.dataset.j===f.a;mark(x,ok)}
+   else if(f.grid){const x=c.querySelector(`.vg[data-i="${i}"]`);ok=[...x.children].every((q,k)=>(q.classList.contains('on')?1:0)===f.grid.a[k]);mark(x,ok)}
+   else if(f.ng){const x=c.querySelector(`.ng[data-i="${i}"]`),fl=f.ng.flat();ok=[...x.children].every((q,k)=>{const v=q.value.trim()===''?0:parseNum(q.value);return v===fl[k]});mark(x,ok)}
+   else{const x=c.querySelector(`input[data-i="${i}"]`);if(!x.value.trim())miss++;const v=parseNum(x.value),t=f.t??Math.max(.011,Math.abs(f.a)*.002);ok=Math.abs(v-f.a)<=t;mark(x,ok)}
+   if(!ok)all=false});
+  const fb=c.querySelector('.fb');
+  if(all){fb.className='fb y';fb.textContent=pick(['מצוין! הכול נכון.','כל הכבוד, נכון!','בול! אפשר להמשיך.']);c.classList.add('done');if(!st[id]){st[id]=1;save();refreshProg()}}
+  else{fb.className='fb n';fb.textContent=miss?'יש שדות ריקים או תשובות שגויות (מסומנות באדום). נסי שוב!':'חלק מהתשובות לא נכונות (מסומנות באדום). נסי שוב, או קחי רמז.'}}
+});
+function refreshProg(){const k=location.hash.slice(1);if(!T[k])return;const[d,a]=prog(k);const p=$('.tband .prog');if(p)p.innerHTML=`פתרת ${d} מתוך ${a} תרגילים<div class="bar"><b style="width:${d/a*100}%"></b></div>`;
+ document.querySelectorAll('.lnav [data-go]').forEach(b=>{const i=+b.dataset.go;b.classList.toggle('done',T[k].L[i].ex.every((_,j)=>st[`${k}-${i}-${j}`]))})}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.ex input')){e.target.closest('.ex').querySelector('[data-a=chk]').click()}});
+
+function route(){const k=location.hash.slice(1);document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(T[k]?k:'home')));
+ if(T[k]){$('#home').hidden=true;$('#topic').hidden=false;renderTopic(k);window.scrollTo(0,0)}else{$('#topic').hidden=true;$('#home').hidden=false;renderHome()}}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
